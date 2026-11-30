@@ -1,0 +1,975 @@
+<!DOCTYPE html><html lang="en" class="fb"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="sitemap" href="/sitemap-index.xml"><style>@font-face{font-family:Newsreader-a8c74b6b0121502a;src:url("/_astro/fonts/6e9eb6a43d052e14.woff2") format("woff2");font-display:swap;font-weight:200 800;font-style:normal;}@font-face{font-family:Newsreader-a8c74b6b0121502a;src:url("/_astro/fonts/41451b6ab632259b.woff2") format("woff2");font-display:swap;font-weight:200 800;font-style:italic;}:root{--font-newsreader:Newsreader-a8c74b6b0121502a;}</style><link rel="preload" href="/_astro/fonts/6e9eb6a43d052e14.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Noto Serif SC-cdd932e967ce8c1d";src:url("/_astro/fonts/7eb2f8d51e2f79f4.woff2") format("woff2");font-display:swap;unicode-range:U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF;font-weight:600;font-style:normal;}@font-face{font-family:"Noto Serif SC-cdd932e967ce8c1d";src:url("/_astro/fonts/4d5bf2357edd1549.woff2") format("woff2");font-display:swap;unicode-range:U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF;font-weight:700;font-style:normal;}:root{--font-noto-serif-sc:"Noto Serif SC-cdd932e967ce8c1d";}</style><style>@font-face{font-family:Geist-a983b54ce4e17438;src:url("/_astro/fonts/f528153258489182.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:normal;}@font-face{font-family:"Geist-a983b54ce4e17438 fallback: Arial";src:local("Arial");font-display:swap;font-weight:100 900;font-style:normal;size-adjust:104.7553%;ascent-override:95.9379%;descent-override:28.1609%;line-gap-override:0%;}:root{--font-geist:Geist-a983b54ce4e17438,"Geist-a983b54ce4e17438 fallback: Arial",sans-serif;}</style><style>@font-face{font-family:"Geist Mono-e7d967bee36e1c2c";src:url("/_astro/fonts/d61699fd0c85cd5a.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:normal;}@font-face{font-family:"Geist Mono-e7d967bee36e1c2c fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:100 900;font-style:normal;size-adjust:99.9837%;ascent-override:100.5164%;descent-override:29.5048%;}:root{--font-geist-mono:"Geist Mono-e7d967bee36e1c2c","Geist Mono-e7d967bee36e1c2c fallback: Courier New",monospace;}</style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3e%3cstyle%3e.t{fill:%23c72f1c}.g{fill:%23fbfaf7}@media%20(prefers-color-scheme:dark){.t{fill:%23f0644f}.g{fill:%23191715}}%3c/style%3e%3crect%20class='t'%20width='32'%20height='32'%20rx='7'/%3e%3cg%20class='g'%3e%3crect%20x='5'%20y='7'%20width='2'%20height='18'/%3e%3crect%20x='9'%20y='7'%20width='4'%20height='18'/%3e%3crect%20x='5'%20y='7'%20width='8'%20height='2'/%3e%3crect%20x='5'%20y='13'%20width='8'%20height='2'/%3e%3crect%20x='5'%20y='19'%20width='8'%20height='2'/%3e%3crect%20x='15'%20y='11'%20width='12'%20height='2'/%3e%3crect%20x='21'%20y='5'%20width='4'%20height='22'/%3e%3ccircle%20cx='17'%20cy='18'%20r='2'/%3e%3c/g%3e%3c/svg%3e"><link rel="icon" type="image/png" sizes="32x32" href="/_astro/favicon-32x32.BGDO5fCV.png"><link rel="icon" type="image/png" sizes="16x16" href="/_astro/favicon-16x16.ChYQejMX.png"><link rel="apple-touch-icon" sizes="180x180" href="/_astro/apple-touch-icon.DuKiC5c8.png"><title>My Code, My Rules -- Fatbobman&#39;s Swift Weekly #164</title><meta name="description" content="How to keep your coding style when working with AI agents, plus Swift ActorRPC, weak self miscompilation, 4x lower Core ML OCR memory, Flocon, and Kido."><meta name="robots" content="index,follow"><link rel="canonical" href="https://fatbobman.com/en/weekly/issue-164/"><meta property="og:title" content="My Code, My Rules -- Fatbobman's Swift Weekly #164"><meta property="og:description" content="How to keep your coding style when working with AI agents, plus Swift ActorRPC, weak self miscompilation, 4x lower Core ML OCR memory, Flocon, and Kido."><meta property="og:url" content="https://fatbobman.com/en/weekly/issue-164/"><meta property="og:type" content="article"><meta property="og:image" content="https://og.fatbobman.com/weekly/issue164.webp"><meta property="og:locale" content="en"><meta property="og:site_name" content="fatbobman.com"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@fatbobman"><meta name="twitter:creator" content="@fatbobman"><link rel="alternate" type="application/rss+xml" title="RSS Feed for My Website" href="https://fatbobman.com/en/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><link rel="alternate" hreflang="en" href="https://fatbobman.com/en/weekly/issue-164/"><link rel="alternate" hreflang="zh-CN" href="https://fatbobman.com/zh/weekly/issue-164/"><link rel="alternate" hreflang="x-default" href="https://fatbobman.com/en/weekly/issue-164/"><script type="text/partytown" src="https://analytics.ahrefs.com/analytics.js" data-key="KF0NNRpbcfyJPzijzZEiOw"></script><script data-partytown-skip="true">
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.async = true; // Add async attribute
+        hm.src = "https://hm.baidu.com/hm.js?14e5d60a3ea6276655f9d14c58b1fcd0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><!-- Google Tag Manager --><script type="text/partytown">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-5C7N4MF5');</script><!-- End Google Tag Manager --><script>
+      // 首屏前应用主题，避免闪烁（键与取值和旧版一致：color-theme = light | dark，缺省跟随系统）
+      try {
+        var stored = localStorage.getItem('color-theme');
+        document.documentElement.dataset.themeMode = stored === 'light' || stored === 'dark' ? stored : 'system';
+        if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        /* 存储不可用时跟随系统 */
+        document.documentElement.dataset.themeMode = 'system';
+      }
+    </script><script type='application/ld+json'>{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "author": {
+    "@id": "https://fatbobman.com/#author"
+  },
+  "dateModified": "2026-11-30T14:00:00.000Z",
+  "datePublished": "2026-11-30T14:00:00.000Z",
+  "description": "How to keep your coding style when working with AI agents, plus Swift ActorRPC, weak self miscompilation, 4x lower Core ML OCR memory, Flocon, and Kido.",
+  "headline": "My Code, My Rules -- Fatbobman's Swift Weekly #164",
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://og.fatbobman.com/weekly/issue164.webp"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://fatbobman.com/en/weekly/issue-164/"
+  },
+  "url": "https://fatbobman.com/en/weekly/issue-164/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fatbobman's Swift Weekly",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://fatbobman.com/images/blog-card.png"
+    }
+  },
+  "articleSection": [
+    "Weekly",
+    " Newsletter",
+    "News"
+  ],
+  "inLanguage": "en"
+}</script><script type='application/ld+json'>{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://fatbobman.com/#author",
+  "name": "东坡肘子 (徐杨)",
+  "alternateName": [
+    "Fatbobman (Xu Yang)",
+    "Fatbobman",
+    "徐杨"
+  ],
+  "jobTitle": "Apple Developer",
+  "description": "苹果生态开发者与技术作者，专注 Swift、SwiftUI、Core Data 和 SwiftData。Fatbobman's Blog 作者，肘子的 Swift 周报策划者。",
+  "url": "https://fatbobman.com",
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://cdn.fatbobman.com/FatWithBoys.png"
+  },
+  "sameAs": [
+    "https://github.com/fatbobman",
+    "https://x.com/fatbobman",
+    "https://www.linkedin.com/in/fatbobman/",
+    "https://bsky.app/profile/fatbobman.com",
+    "https://mastodon.social/@fatbobman",
+    "https://web.okjike.com/u/e32947ef-7751-4363-9456-b340eef2efd3",
+    "https://developer.apple.com/community/recognition/#xu-yang",
+    "https://fatbobman.com/zh/about/",
+    "https://fatbobman.com/en/about/"
+  ],
+  "knowsAbout": [
+    "Swift",
+    "SwiftUI",
+    "Core Data",
+    "SwiftData",
+    "CloudKit",
+    "Apple platforms"
+  ],
+  "subjectOf": [
+    {
+      "@type": "WebPage",
+      "name": "Apple Developer Community Recognition",
+      "url": "https://developer.apple.com/community/recognition/#xu-yang"
+    }
+  ],
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Fatbobman's Blog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://fatbobman.com/images/blog-card.png"
+    }
+  }
+}</script><link rel="stylesheet" href="/_astro/jsonLDHelper.Dckw8bZz.css"><link rel="stylesheet" href="/_astro/SiteLayout.D4NQfOSn.css"><script>!(function(w,p,f,c){if(!window.crossOriginIsolated && !navigator.serviceWorker) return;c=w[p]=Object.assign(w[p]||{},{"lib":"/~partytown/","debug":false});c[f]=(c[f]||[]).concat(["dataLayer.push","gtag"])})(window,'partytown','forward');/* Partytown 1.0.2 - MIT QwikDev */
+!function(){const t=(t,e,r)=>{var n;if(void 0===(r=globalThis)._pttt){r._pttt=null;try{r._pttt=(null===(n=r.trustedTypes)||void 0===n?void 0:n.createPolicy("partytown",{createHTML:t=>t,createScript:t=>t,createScriptURL:t=>t}))||null}catch(t){}}return r._pttt?r._pttt[t](e):e},e={preserveBehavior:!1},r=t=>{if("string"==typeof t)return[t,e];const[r,n=e]=t;return[r,{...e,...n}]},n=Object.freeze((()=>{const t=new Set;let e=[];do{Object.getOwnPropertyNames(e).forEach(r=>{"function"==typeof e[r]&&t.add(r)})}while((e=Object.getPrototypeOf(e))!==Object.prototype);return Array.from(t)})());!function(e,o,i,a,c,s,p,l,d,u,f=e,y){function h(){y||(y=1,"/"==(p=(s.lib||"/~partytown/")+(s.debug?"debug/":""))[0]&&(d=o.querySelectorAll('script[type="text/partytown"]'),a!=e&&function(){try{return!!a.dispatchEvent}catch(t){return!1}}()?a.dispatchEvent(new CustomEvent("pt1",{detail:e})):(0!=(null==s?void 0:s.fallbackTimeout)&&(l=setTimeout(m,(null==s?void 0:s.fallbackTimeout)||1e4),o.addEventListener("pt0",w),o.addEventListener("pt2",m)),c?v(1):i.serviceWorker?i.serviceWorker.register(t("createScriptURL",p+(s.swPath||"partytown-sw.js")),{scope:p}).then(function(t){t?t.active?v():t.installing&&t.installing.addEventListener("statechange",function(t){"activated"==t.target.state&&v()}):m()},function(t){console.error(t),m()}):m())))}function v(r){u=o.createElement(r?"script":"iframe"),e._pttab=Date.now()+Math.round(Math.random()*Number.MAX_SAFE_INTEGER).toString(36),r||(u.style.display="block",u.style.width="0",u.style.height="0",u.style.border="0",u.style.visibility="hidden",u.setAttribute("aria-hidden",!0)),u.src=r?t("createScriptURL",p+"partytown-atomics.js?v=1.0.2"):p+"partytown-sandbox-sw.html?"+e._pttab,o.querySelector(s.sandboxParent||"body").appendChild(u)}function m(){if(w(),a==e){const t=(s.forward||[]).map(r);t.map(function([r]){const n=r.split(".")[0];t.some(function([t,{preserveBehavior:e}]){return e&&(r=n+".",t.startsWith(r));var r})||delete e[n]})}d=o.querySelectorAll('script[type="text/partytown"]');for(let t=0;t<d.length;t++)b(d[t]);"undefined"!=typeof MutationObserver&&new MutationObserver(function(t){t.map(function(t){for(var e=0;e<t.addedNodes.length;e++){var r=t.addedNodes[e];1==r.nodeType&&("SCRIPT"==r.nodeName&&"text/partytown"==r.type?b(r):r.querySelectorAll&&r.querySelectorAll('script[type="text/partytown"]').forEach(b))}})}).observe(o.documentElement,{childList:!0,subtree:!0}),u&&u.parentNode.removeChild(u)}function b(e,r){r=o.createElement("script"),e.src?r.src=t("createScriptURL",e.src):r.innerHTML=t("createHTML",e.innerHTML),r.nonce=s.nonce,e.type+="-x",o.head.appendChild(r)}function w(){clearTimeout(l),o.removeEventListener("pt2",m)}s=e.partytown||{},a==e&&(s.forward||[]).map(function(t){const[o,{preserveBehavior:i}]=r(t);f=e,o.split(".").map(function(t,r,o){var a;f=f[o[r]]=r+1<o.length?f[o[r]]||(a=o[r+1],n.includes(a)?[]:{}):(()=>{let t=null;if(i){const{methodOrProperty:r,thisObject:n}=((t,e)=>{let r=t;for(let t=0;t<e.length-1;t+=1)r=r[e[t]];return{thisObject:r,methodOrProperty:e.length>0?r[e[e.length-1]]:void 0}})(e,o);"function"==typeof r&&(t=(...t)=>r.apply(n,...t))}return"push"==o[r]&&Array.isArray(f)&&f.map(function(t){(e._ptf=e._ptf||[]).push(o,[t])}),function(){let r;return t&&(r=t(arguments)),(e._ptf=e._ptf||[]).push(o,arguments),r}})()})}),"complete"==o.readyState?h():(e.addEventListener("DOMContentLoaded",h),e.addEventListener("load",h))}(window,document,navigator,top,window.crossOriginIsolated)}();;(e=>{e.addEventListener("astro:before-swap",e=>{let r=document.body.querySelector("iframe[src*='/~partytown/']");if(r)e.newDocument.body.append(r)})})(document);</script></head><body><a class="skip-link" href="#main">Skip to content</a><div class="progress" data-reading-progress aria-hidden="true"></div><header class="site-header"><div class="wrap"><a class="brand" href="/en/" aria-label="Fatbobman's Blog Home"><svg class="brand-mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="var(--fb-accent)"></rect><g fill="var(--fb-bg)"><rect x="5" y="7" width="2" height="18"></rect><rect x="9" y="7" width="4" height="18"></rect><rect x="5" y="7" width="8" height="2"></rect><rect x="5" y="13" width="8" height="2"></rect><rect x="5" y="19" width="8" height="2"></rect><rect x="15" y="11" width="12" height="2"></rect><rect x="21" y="5" width="4" height="22"></rect><circle cx="17" cy="18" r="2"></circle></g></svg><span class="brand-name">Fatbobman&#39;s Blog</span></a><nav class="nav" aria-label="Main navigation"><ul><li><a href="/en/">Home</a></li><li><a href="/en/posts/">Posts</a></li><li><a href="/en/weekly/" aria-current="page">Weekly</a></li><li><a href="/en/snippet/">Tips</a></li><li><a href="/en/sponsorship/">Sponsorship</a></li><li><a href="/en/about/">About</a></li></ul></nav><div class="header-tools"><button class="icon-btn search-btn" type="button" aria-label="Search" data-search-trigger><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="11" cy="11" r="6.5" />
+  <path d="m16 16 4 4" />
+</svg><span class="search-text">Search</span><kbd>⌘K</kbd></button><div id="docsearch" hidden></div><button class="icon-btn theme-btn" type="button" aria-label="Toggle theme" data-theme-toggle data-label="Toggle theme" data-label-light="Light" data-label-dark="Dark" data-label-system="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i-sun">
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" />
+</svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i-moon">
+  <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+</svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i-auto">
+  <circle cx="12" cy="12" r="8.5" />
+  <path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" stroke="none" />
+</svg></button><a class="icon-btn lang-btn" href="/zh/weekly/issue-164/" hreflang="zh" lang="zh" data-set-default-lang="zh">中文</a><button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" data-disclosure="mobile-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i-menu">
+  <path d="M4 8h16M4 16h16" />
+</svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i-close">
+  <path d="m6 6 12 12M18 6 6 18" />
+</svg></button></div></div><nav class="mobile-nav" id="mobile-nav" aria-label="Site navigation" hidden><ul><li><a href="/en/" data-disclosure-close><span>Home</span></a></li><li><a href="/en/posts/" data-disclosure-close><span>Posts</span></a></li><li><a href="/en/weekly/" aria-current="page" data-disclosure-close><span>Weekly</span></a></li><li><a href="/en/snippet/" data-disclosure-close><span>Tips</span></a></li><li><a href="/en/sponsorship/" data-disclosure-close><span>Sponsorship</span></a></li><li><a href="/en/about/" data-disclosure-close><span>About</span></a></li><li><a href="/zh/weekly/issue-164/" hreflang="zh" lang="zh" data-set-default-lang="zh"><span>中文</span><span class="en mono">ZH</span></a></li></ul></nav></header><main id="main"><div class="wrap article-wrap" id="top"><nav class="crumbs meta" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/weekly/">Weekly</a></li><li><span aria-current="page">Issue #164</span></li></ol></nav><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fatbobman.com/en/"},{"@type":"ListItem","position":2,"name":"Weekly","item":"https://fatbobman.com/en/weekly/"},{"@type":"ListItem","position":3,"name":"Issue #164","item":"https://fatbobman.com/en/weekly/issue-164/"}]}</script><article id="post" class="weekly-issue"><header class="title-block"><span class="kicker label">Fatbobman’s Swift Weekly · #164</span><h1>My Code, My Rules</h1><div class="byline"><span class="avatar" aria-hidden="true">F</span><a class="author" href="/en/about/" rel="author">Fatbobman</a></div><dl class="meta-grid"><div><dt>Published</dt><dd><time datetime="2026-11-30T14:00:00.000Z">2026.11.30</time></dd></div><div><dt>Reading</dt><dd>11 min read</dd></div><div><dt>Issue</dt><dd>No.164</dd></div><div><dt>Language</dt><dd><span class="cur">English /</span><a class="lang" href="/zh/weekly/issue-164/" hreflang="zh" lang="zh"><span class="serif-it">阅读中文</span>&nbsp;→</a></dd></div></dl></header><figure class="issue-cover"><img src="https://og.fatbobman.com/weekly/issue164.webp?imageView2/1/w/1600" alt="My Code, My Rules" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async"><figcaption>Photo by <a href="https://unsplash.com/@ridhwanjohnson?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Oluwaseyi Johnson</a> on <a href="https://unsplash.com/photos/persons-hand-with-white-watch--WhjAic90Ak?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></figcaption></figure><div class="article-grid"><div class="col"><details class="toc-inline"><summary><span class="label">Contents</span><span class="count meta">2 sections</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="chev">
+  <path d="m4 6 4 4 4-4" />
+</svg></summary><ol class="toc-list" data-toc><li><a href="#recent-recommendations">Recent Recommendations</a><ul><li><a href="#actorrpc-an-experiment-with-swift-distributed-actors-over-http">ActorRPC: An Experiment with Swift Distributed Actors over HTTP</a></li><li><a href="#a-weak-too-far-debugging-a-swift-miscompilation">A ‘Weak’ Too Far: Debugging a Swift Miscompilation</a></li><li><a href="#building-a-zero-wakeup-macos-capture-app-and-cutting-core-ml-ocr-memory-by-4">Building a zero-wakeup macOS capture app and cutting Core ML OCR memory by 4×</a></li><li><a href="#distinctive-patterns-for-categorical-data-in-swift-charts">Distinctive patterns for categorical data in Swift Charts</a></li><li><a href="#building-apps-is-a-system-design-exercise">Building apps is a system design exercise</a></li></ul></li><li><a href="#tools">Tools</a><ul><li><a href="#swift-rrule-parsing-and-evaluating-icalendar-recurrence-rules-in-swift">swift-rrule: Parsing and Evaluating iCalendar Recurrence Rules in Swift</a></li><li><a href="#flocon-giving-ai-assistants-a-window-into-your-app-at-runtime">Flocon: Giving AI Assistants a Window into Your App at Runtime</a></li><li><a href="#kido-running-macos-command-line-tools-on-arm64-linux">Kido: Running macOS Command-Line Tools on ARM64 Linux</a></li><li><a href="#saga-when-ai-makes-cross-language-porting-a-new-technical-option">SAGA: When AI Makes Cross-Language Porting a New Technical Option</a></li></ul></li></ol></details><div class="fb-prose" id="prose" data-reading-root="weekly"><aside aria-label="advertisement" role="complementary"><div class="dynamic-ad-inline"></div></aside>
+<p>I suspect many developers who use AI agents to build their projects now rarely review AI-generated code line by line. Instead, their sense of control over a project comes largely from a set of written rules. As the project grows, so does the feeling of detachment from the codebase. When you want to step in and take matters into your own hands, you may find yourself unsure where to begin.</p>
+<p>As a developer who wants my code to retain a personal style even when I don’t write it myself, I’ve been looking for a way to leave my own imprint on my projects. This isn’t just about maintaining a sense of involvement. I also believe that, in many scenarios, I still possess capabilities that AI cannot yet replace.</p>
+<p>Fortunately, while working on my little app recently, I found a way to weave my personal style and technical ideas more naturally into the project. Judging by the results so far, I’m quite pleased with how it has worked out.</p>
+<p>As a blogger, I’ve written hundreds of technical articles over the past few years. As a newsletter editor, I’ve also recommended hundreds of excellent pieces based on my own technical judgment and preferences. During development, whenever AI’s implementation drifts from what I have in mind, I often give it posts I’ve written, libraries I’ve developed, or articles I’ve thoroughly read and recommended, asking it to use the ideas they contain as a reference. Compared with dry sets of rules, complete articles and source code often come with rich context, design motivations, technical trade-offs, and concrete examples. This makes it easier for AI to grasp the intent behind my requests.</p>
+<p>As a result, even though the code in my project is now the product of several different AI models, I can still clearly see my own fingerprints throughout the codebase. This doesn’t mean that my ideas are necessarily superior to the solutions AI would come up with on its own, but that sense of familiarity has helped me reconnect with the code. I may not have written it myself, but many of the technical decisions behind it are still mine.</p>
+<p>To preserve this sense of control, perhaps one of my goals going forward will be to keep producing content that reflects my personal style, technical judgment, and design philosophy.</p>
+<p>For developers more broadly, now that AI has significantly improved coding efficiency, could we use the time saved to broaden our technical horizons, explore alternative approaches, and organize and document our own experiences and ideas? These efforts can help us sharpen our own technical judgment and, in turn, guide AI toward better implementations.</p>
+<p>In the future, humans may no longer be the sole audience for technical writing. Beyond helping readers understand an author’s ideas, ensuring that AI can also accurately interpret those ideas and put them into practice will become an important consideration in the writing process.</p>
+<h2 id="recent-recommendations">Recent Recommendations</h2>
+<h3 id="actorrpc-an-experiment-with-swift-distributed-actors-over-http"><a href="https://l.fatbobman.com/w0164-01" rel="noreferrer noopener">ActorRPC: An Experiment with Swift Distributed Actors over HTTP</a></h3>
+<p>Although Swift’s Distributed Actors have been around for several years, their typical use cases have largely centered on stateful distributed clusters within data centers, making this language feature feel somewhat distant to most Swift developers. Recently, <a href="https://bsky.app/profile/elementary.codes?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">Simon Leeb</a> leveraged the newly added support for <code>Distributed</code> in Embedded Swift on Swift’s main branch to build <a href="https://github.com/elementary-swift/actor-rpc?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">ActorRPC</a>, an end-to-end RPC proof of concept written entirely in Swift. It demonstrates another possibility for this feature: bringing a type-safe full-stack development experience to Swift, similar to what tRPC offers in the TypeScript ecosystem.</p>
+<p>In the author’s <a href="https://treasure-hunt.examples.elementary.codes/?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">online treasure hunt game</a>, the frontend is written in Embedded Swift, compiled to Wasm, and runs in the browser, invoking a <code>distributed actor</code> deployed on AWS Lambda through ordinary JSON <code>POST</code> requests. The frontend and backend share a single <code>@Resolvable</code> protocol as their API contract, without requiring additional schema definitions or code generation. The entire solution requires no cluster management mechanisms, can take full advantage of existing HTTP infrastructure, and can integrate with server-side frameworks such as Vapor and Hummingbird.</p>
+<blockquote>
+<p>What I find most interesting about this project is that the value of Distributed Actors lies not only in enabling actors to operate across process boundaries, but also in the language-level, type-safe remote invocation mechanism already provided by the Swift compiler. Even developers who have no need for a distributed actor system in the traditional sense can take advantage of this capability on its own.</p>
+</blockquote>
+<hr/>
+<h3 id="a-weak-too-far-debugging-a-swift-miscompilation"><a href="https://l.fatbobman.com/w0164-02" rel="noreferrer noopener">A ‘Weak’ Too Far: Debugging a Swift Miscompilation</a></h3>
+<p>When refactoring Swift code, many developers habitually retain <code>[weak self]</code> even after a closure becomes non-escaping, assuming that an extra weak reference can’t hurt. In this article, <a href="https://x.com/eternalstorms?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">Matthias Gansrigler-Hrad</a> recounts a frustrating debugging experience: a piece of perfectly valid code, containing an unnecessary <code>[weak self]</code>, triggered a compiler bug under Release optimizations in Swift 6.4.2 (Xcode 27.2), causing the app to crash at <code>guard let self</code>. Yet the crash was impossible to reproduce in Debug mode.</p>
+<p>With AI-assisted analysis of the disassembly and SIL, Matthias eventually traced the problem to an optimization mechanism in the Swift compiler. To reduce heap allocations, the compiler attempts to move variables captured by closures onto the stack in Release builds. However, when a closure both captures and modifies an external local variable and uses <code>[weak self]</code>, this optimization appears to misjudge the lifetime of the weak reference, prematurely releasing its storage before the closure executes and ultimately causing a crash. Since this optimization is not enabled in default Debug builds, the same code runs normally during development and debugging. Removing either <code>[weak self]</code> or the modification of the local variable avoids the issue.</p>
+<blockquote>
+<p>This article offers two practical engineering reminders. First, don’t habitually use <code>[weak self]</code> in non-escaping closures, as unnecessary code can sometimes introduce unexpected complexity. Second, never rely solely on Xcode’s default Debug builds for testing. Compiler optimizations can cause the same code to exhibit dramatically different runtime behavior, so be sure to thoroughly test Release builds before distributing your app.</p>
+</blockquote>
+<hr/>
+<h3 id="building-a-zero-wakeup-macos-capture-app-and-cutting-core-ml-ocr-memory-by-4"><a href="https://l.fatbobman.com/w0164-03" rel="noreferrer noopener">Building a zero-wakeup macOS capture app and cutting Core ML OCR memory by 4×</a></h3>
+<p>For tools that reside in the menu bar and perform tasks on demand, idle resource consumption is just as important as performance during active use. In this article, <a href="https://x.com/moraxc08?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">Morax Cheng</a> shares a series of performance optimizations implemented in <a href="https://github.com/MMFoundation/OhMyShot?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">OhMyShot</a>, an open-source native macOS screenshot and screen recording tool. These include deferring camera and microphone authorization checks to avoid implicit AVFoundation initialization, using AppKit for persistent UI components, delegating update checks to the system’s background task scheduler, and using <code>mmap</code> to address the issue of large memory allocations being retained by <code>libmalloc</code> even after they have been freed. The app now achieves zero wakeups and a memory footprint of just 26 MB while idle after launch.</p>
+<p>On the OCR side, the author discovered that Core ML continuously accumulates buffers used to transfer data between the Neural Engine and CPU when processing inputs of varying widths. By moving the final layer of the recognition model out of Core ML and performing the corresponding computations on the CPU using the Accelerate framework, Morax successfully reduced peak memory usage from approximately 1.5 GB to under 363 MB in both test cases, while improving recognition speed and largely preserving the original recognition accuracy. The article also explains how multiple recognition passes, pixel scanning, and geometric analysis can compensate for Apple Vision’s limitations when dealing with code indentation, standalone brackets, and editor line numbers.</p>
+<blockquote>
+<p>What makes this article particularly impressive is that it was written by a Chinese high school student. At a time when many desktop applications readily consume hundreds of megabytes of memory in the background, he has not only committed to native development but also established clear performance budgets from the very beginning, continuously validating and refining his work through quantitative testing, and released the entire project under the GPL-3.0 license. A visit to his personal website reveals that, beyond the projects he develops and maintains himself, he has contributed nearly a hundred merged PRs to open-source projects such as Rust Clippy, Apache DataFusion, and Homebrew. To see someone so young demonstrate such engineering rigor, dedication to software quality, and sustained commitment to the open-source community is truly inspiring. The next generation is not to be underestimated.</p>
+</blockquote>
+<hr/>
+<h3 id="distinctive-patterns-for-categorical-data-in-swift-charts"><a href="https://l.fatbobman.com/w0164-04" rel="noreferrer noopener">Distinctive patterns for categorical data in Swift Charts</a></h3>
+<p>In data visualization, relying solely on color to distinguish categories is often insufficient for users with color vision deficiencies. In this article, <a href="https://x.com/hishnash?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">Matthaus Woolard</a> demonstrates how to use SwiftUI’s <code>Image(size:renderer:)</code> and <code>ImagePaint</code> to dynamically generate repeating fill patterns such as diagonal lines, dots, and checkerboards without additional image assets, and how to use <code>chartForegroundStyleScale</code> to automatically apply consistent fill styles to both bars and legends in Swift Charts. More cleverly, the author creates a custom <code>ShapeStyle</code> that responds to the <code>accessibilityDifferentiateWithoutColor</code> environment value in <code>resolve(in:)</code>, allowing charts to automatically overlay patterns on their existing colors when users enable the Differentiate Without Color accessibility setting, without requiring any changes to the chart’s declarative code. This approach of encapsulating environment-responsive logic within styles is well worth adopting in other SwiftUI scenarios.</p>
+<hr/>
+<h3 id="building-apps-is-a-system-design-exercise"><a href="https://l.fatbobman.com/w0164-05" rel="noreferrer noopener">Building apps is a system design exercise</a></h3>
+<p>How can a voice message from a friend bypass your iPhone’s silent mode and play directly as a full-screen alarm? In this article, <a href="https://x.com/jacobtechtavern?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">Jacob Bartlett</a> uses his retro iPod-inspired app <a href="https://apps.apple.com/app/ultraping-voice-alarms/id6802002716?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">UltraPing</a> to demonstrate a rather ingenious combination of APIs: a push notification triggers a Notification Service Extension, which downloads the sender’s audio recording in the background and saves it to a shared App Group directory, then invokes AlarmKit to schedule an immediately triggered alarm using the recording as its custom sound.</p>
+<p>Building around this core mechanism, Jacob begins by validating the technical assumptions with the greatest uncertainty, then gradually introduces object storage, a database, stateless cloud functions, push notification services, and a user pairing mechanism based on mutual consent, ultimately constructing a complete end-to-end system. Throughout the process, each stage produces a working prototype, while the developer’s focus gradually shifts from implementing individual pieces of code to defining the responsibilities of system components and how they interact.</p>
+<blockquote>
+<p>Had Jacob not written about it, this particular combination of APIs might have remained his personal secret for quite some time. I’m grateful for his generous sharing, but I can’t help admiring his ingenuity in seamlessly connecting the client, cloud services, storage, and underlying system mechanisms into a reliable whole.</p>
+</blockquote>
+<h2 id="tools">Tools</h2>
+<h3 id="swift-rrule-parsing-and-evaluating-icalendar-recurrence-rules-in-swift"><a href="https://l.fatbobman.com/w0164-06" rel="noreferrer noopener">swift-rrule: Parsing and Evaluating iCalendar Recurrence Rules in Swift</a></h3>
+<p>swift-rrule is an open-source Swift library by <a href="https://x.com/mattt?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">Mattt</a> for parsing iCalendar recurrence rules (<code>RRULE</code>) defined by RFC 5545, calculating occurrence dates for recurring events, and generating localized natural-language descriptions (currently supporting English, German, Spanish, and French). It also provides bidirectional conversion with Foundation’s native <code>Calendar.RecurrenceRule</code>. The library features its own recurrence calculation engine and supports iOS 16 / macOS 13 and later.</p>
+<p>In the <a href="https://nshipster.com/cron-and-calendar-recurrencerule?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">accompanying article</a>, Mattt introduces the expressive power of iCalendar recurrence rules by exploring the limitations of traditional <code>cron</code> expressions when describing schedules such as “the first Sunday of every month,” alongside the historical evolution of the rules governing the date of Thanksgiving in the United States. He also points out that <code>Calendar.RecurrenceRule</code>, introduced by Apple in iOS 18 / macOS 15, not only lacks string parsing and natural-language formatting capabilities but also produces results inconsistent with the RFC standard when evaluating recurrence rules such as “every Tuesday of each month” and “the last weekday of every month.” These shortcomings were precisely what motivated him to create swift-rrule.</p>
+<hr/>
+<h3 id="flocon-giving-ai-assistants-a-window-into-your-app-at-runtime"><a href="https://l.fatbobman.com/w0164-07" rel="noreferrer noopener">Flocon: Giving AI Assistants a Window into Your App at Runtime</a></h3>
+<p>Inspired by Meta’s Flipper and maintained by <a href="https://x.com/florent_champ?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">Florent Champigny</a>, Flocon is an open-source, cross-platform application debugging tool. It brings runtime network requests, logs, analytics events, and crash information together into a unified desktop timeline, exposing these debugging capabilities to AI assistants such as Codex, Claude Code, and Cursor through a built-in local MCP server. Beyond analyzing behavior that has already occurred, AI assistants can actively mock network responses, simulate poor network conditions, trigger deep links, and even capture screenshots, making it easier to identify and verify issues.</p>
+<p>Swift developers can integrate the standalone <a href="https://github.com/openflocon/FloconSwift?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">FloconSwift</a> SDK through Swift Package Manager and selectively enable features such as network monitoring (<code>URLSession</code> / gRPC / GraphQL), file browsing, <code>UserDefaults</code> and <code>Keychain</code> inspection, and even direct SQL queries against the SQLite databases underlying Core Data and GRDB. The SDK also leverages SwiftPM’s Package Trait mechanism, allowing developers to cleanly strip debugging functionality from production builds without modifying application code.</p>
+<hr/>
+<h3 id="kido-running-macos-command-line-tools-on-arm64-linux"><a href="https://l.fatbobman.com/w0164-08" rel="noreferrer noopener">Kido: Running macOS Command-Line Tools on ARM64 Linux</a></h3>
+<p>Developed by <a href="https://x.com/_uwu_cocoa?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">Cocoa</a>, the open-source project <a href="https://github.com/kido-sh/kido?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">Kido</a> brings Docker-like container workflows to Darwin. Developers can launch environments using <code>kido run</code>, package tools and dependencies into images using a <code>Kidofile</code>, and distribute them through standard OCI image registries. Unlike traditional containers, each Kido instance is a micro virtual machine (microVM) with its own independent XNU kernel. It uses Virtualization.framework on Apple silicon Macs and a built-in KVM VMM on ARM64 Linux. The base image is only around 30 MB, boots in approximately one second, and supports on-demand installation of runtimes and system libraries, including the Swift runtime, through its system package manager <code>kl</code>.</p>
+<p>Even more interestingly, Kido provides an <a href="https://play.kido.sh/?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">online playground</a> that uses WebAssembly and WebGPU to run the Darwin kernel directly in the browser, with support for Metal 3 Compute operations. Although the project remains experimental and does not yet support full macOS applications or Apple’s native toolchain, this attempt to make Darwin environments lightweight and standardized opens up new possibilities for future cloud builds, automated testing, and isolated execution environments for coding agents.</p>
+<blockquote>
+<p>In last week’s editorial, <a href="/en/weekly/issue-163/" target="_blank">macOS for the Masses, or macOS for Developers?</a>, I discussed using virtualization to alleviate the tension between macOS security mechanisms and the autonomous execution requirements of agents. Although Kido was not created to address this particular problem, the direction it explores is thought-provoking: perhaps developers don’t always need a complete macOS installation, but rather a lightweight, isolated Darwin execution environment that can be provisioned on demand. If such solutions mature, they could not only reduce the overhead of managing permissions for local agents but also offer more options for cloud-based development and automated verification within the Apple ecosystem.</p>
+</blockquote>
+<hr/>
+<h3 id="saga-when-ai-makes-cross-language-porting-a-new-technical-option"><a href="https://l.fatbobman.com/w0164-09" rel="noreferrer noopener">SAGA: When AI Makes Cross-Language Porting a New Technical Option</a></h3>
+<p>SAGA (Swift Alternative GPU API) is a cross-platform GPU SDK written entirely in Swift, consisting of a standalone shader compiler and a GPU runtime with a WebGPU-style API. The project was initiated by <a href="https://x.com/SpectralDragon_?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">Vladislav Prusakov</a>, the creator of Ada Engine. According to the author’s <a href="https://www.reddit.com/r/swift/comments/1y5ion3/we_rewrote_the_entire_rust_wgpu_in_swift_and_it/" rel="noreferrer noopener">account</a>, with the help of AI agents, he completed an initial port of the core capabilities of the Rust-based Naga compiler and wgpu graphics framework in just three days, eliminating the complexity of introducing the Rust toolchain and cross-language bridging into Swift graphics projects. SAGA can already run on multiple platforms through backends such as Metal, Vulkan, Direct3D 12, and WebGPU, and supports translation between various shader languages. However, considerable work remains before it achieves full feature parity with the original projects.</p>
+<blockquote>
+<p>More noteworthy than the capabilities SAGA currently offers is perhaps the experiment itself. In the past, when dealing with mature infrastructure written in another language, developers often had little choice but to accept existing dependencies or invest substantial resources in reimplementing them. Today, AI has dramatically reduced the cost of code porting and initial implementation, giving even independent developers the opportunity to rebuild foundational tools according to their own technical preferences. While long-term maintenance, compatibility, and correctness verification remain unavoidable challenges, SAGA demonstrates a new possibility: when implementation costs are no longer an insurmountable barrier, developers may gain greater freedom in their technical choices.</p>
+</blockquote></div><footer class="article-end"><div class="end-mark" aria-hidden="true"><span></span></div><div class="end-row"><div class="share"><a href="https://x.com/intent/tweet?text=My%20Code%2C%20My%20Rules&amp;url=https%3A%2F%2Ffatbobman.com%2Fen%2Fweekly%2Fissue-164%2F&amp;via=fatbobman" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z" />
+</svg></a><a href="#comments">Comments</a><a href="#top" data-top>↑ Back to top</a></div></div><aside aria-label="advertisement" role="complementary" id="card-advertisement"><div class="dynamic-ad-card"></div></aside><section class="subscribe" aria-labelledby="sub-h"><div><span class="label">Newsletter</span><h2 id="sub-h">Subscribe to Fatbobman&#39;s Swift Weekly</h2><p>A short editorial plus the week&#39;s best Swift and SwiftUI articles, tools and news. Free · Unsubscribe anytime</p></div><div class="actions"><a class="btn btn-accent" href="#subscript" id="subscribe-bottom-btn" data-subscribe-location="bottom">Subscribe</a><a class="text-link" href="/en/weekly/">Past issues →</a></div></section><section class="related" aria-labelledby="rel-h"><div class="section-head"><h2 id="rel-h">Recent Issues</h2></div><ol><li><a href="/en/weekly/issue-163/"><span class="rt">macOS for the Masses, or macOS for Developers?</span><span class="meta">2026.11.23 · Issue #163</span></a></li><li><a href="/en/weekly/issue-162/"><span class="rt">Putting “Better” Before “Faster”</span><span class="meta">2026.11.16 · Issue #162</span></a></li><li><a href="/en/weekly/issue-161/"><span class="rt">Reflections on Judging a Student Mobile App Competition</span><span class="meta">2026.11.09 · Issue #161</span></a></li><li><a href="/en/weekly/issue-160/"><span class="rt">The Case of the Rapidly Disappearing Disk Space</span><span class="meta">2026.11.02 · Issue #160</span></a></li></ol></section><section class="comments" id="comments" aria-labelledby="cmt-h"><div class="section-head"><h2 id="cmt-h">Comments</h2></div><div id="weekly-bottom-navigator" class="h-px" aria-hidden="true"></div><div id="gitalk-container" data-comment-id="weekly - issue 164" data-lang="en" data-repo="weeklyComments" data-createIssueManually="false" data-anchor="weekly-bottom-navigator" class="pb-16"></div><script defer>
+      document.addEventListener('DOMContentLoaded', async function () {
+      const container = document.getElementById('gitalk-container');
+      let anchor = '';
+      if (container) {
+        anchor = container.getAttribute('data-anchor') || '';
+      }
+        // 提前检查是否需要加载评论
+        try {
+          const response = await fetch('https://fatbobman.com/status/comment');
+          const data = await response.text();
+          console.log(data, "comment");
+
+          if (data !== '1') {
+            console.log('评论功能未启用，跳过监控和加载操作。');
+            return; // 提前返回，跳过后续逻辑
+          }
+        } catch (error) {
+          console.error('检查评论状态时出错：', error);
+          return; // 出现错误时也跳过后续逻辑
+        }
+
+        // 如果返回值为 "1"，则启动观察器
+        const observerTarget = document.getElementById(anchor);
+        if (observerTarget) {
+          const observer = new IntersectionObserver(async (entries, observer) => {
+            const entry = entries[0];
+            if (entry.isIntersecting) {
+              console.log("load comment")
+              // 停止观察，避免重复触发
+              observer.unobserve(observerTarget);
+
+              // 动态加载评论区脚本
+              await loadGitalk();
+            }
+          }, {
+            root: null, // 相对于视口
+            rootMargin: '20%', // 提前 20% 的位置触发
+            threshold: 0.1, // 元素显示 10% 即触发
+          });
+
+          observer.observe(observerTarget);
+        }
+
+        // 动态加载 Gitalk 脚本并初始化评论区
+        async function loadGitalk() {
+          const container = document.getElementById('gitalk-container');
+          if (container) {
+            const commentID = container.getAttribute('data-comment-id');
+            const lang = container.getAttribute('data-lang');
+            const repo = container.getAttribute('data-repo')
+            const createIssueManually = container.getAttribute('data-createIssueManually')
+
+            console.log(repo);
+            console.log(createIssueManually)
+
+            // 动态加载 Gitalk 脚本
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js';
+            script.defer = true;
+            script.onload = () => {
+              const gitalk = new Gitalk({
+                clientID: 'fcf61195c7f73253dc8b',
+                clientSecret: '0ac2907be08248a1fcb5312e27480ad535c682e5',
+                repo: repo,
+                owner: 'fatbobman',
+                admin: ['fatbobman'],
+                id: commentID.split('/').pop().substring(0, 49),
+                distractionFreeMode: true,
+                createIssueManually: createIssueManually,
+                language: lang,
+              });
+
+              gitalk.render('gitalk-container');
+            };
+            document.body.appendChild(script);
+          }
+        }
+      });
+    </script></section></footer></div><aside class="toc-aside" aria-label="Contents"><nav class="toc-sticky" aria-label="Contents"><span class="label">Contents</span><ol class="toc-list" data-toc><li><a href="#recent-recommendations">Recent Recommendations</a><ul><li><a href="#actorrpc-an-experiment-with-swift-distributed-actors-over-http">ActorRPC: An Experiment with Swift Distributed Actors over HTTP</a></li><li><a href="#a-weak-too-far-debugging-a-swift-miscompilation">A ‘Weak’ Too Far: Debugging a Swift Miscompilation</a></li><li><a href="#building-a-zero-wakeup-macos-capture-app-and-cutting-core-ml-ocr-memory-by-4">Building a zero-wakeup macOS capture app and cutting Core ML OCR memory by 4×</a></li><li><a href="#distinctive-patterns-for-categorical-data-in-swift-charts">Distinctive patterns for categorical data in Swift Charts</a></li><li><a href="#building-apps-is-a-system-design-exercise">Building apps is a system design exercise</a></li></ul></li><li><a href="#tools">Tools</a><ul><li><a href="#swift-rrule-parsing-and-evaluating-icalendar-recurrence-rules-in-swift">swift-rrule: Parsing and Evaluating iCalendar Recurrence Rules in Swift</a></li><li><a href="#flocon-giving-ai-assistants-a-window-into-your-app-at-runtime">Flocon: Giving AI Assistants a Window into Your App at Runtime</a></li><li><a href="#kido-running-macos-command-line-tools-on-arm64-linux">Kido: Running macOS Command-Line Tools on ARM64 Linux</a></li><li><a href="#saga-when-ai-makes-cross-language-porting-a-new-technical-option">SAGA: When AI Makes Cross-Language Porting a New Technical Option</a></li></ul></li></ol><div class="toc-tools meta"><a href="#comments"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" />
+</svg>Comments</a><button type="button" data-copy-link data-done-text="Link copied"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
+  <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+</svg><span data-label>Copy link</span></button><a href="#top" data-top><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M8 13V3M4 7l4-4 4 4" />
+</svg>Back to top</a></div></nav></aside></div></article></div><!-- 标题锚点复制成功的提示（样式与站点一致：底色 / 线条 / 强调色均取自站点变量） --><div id="copy-alert" class="copy-toast hidden" role="status"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Link copied</span></div><style>
+  /* 标题左侧的复制链接图标 */
+  .copy-icon {
+    position: absolute;
+    left: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    transition:
+      opacity 0.3s ease,
+      color 0.2s ease;
+    pointer-events: all;
+    color: var(--fb-text-3);
+  }
+  .copy-icon:hover {
+    color: var(--fb-accent);
+  }
+
+  article h2,
+  article h3,
+  article h4,
+  article h5 {
+    position: relative;
+  }
+
+  .copy-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 40px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    font-family: var(--fb-font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--fb-text);
+    background: var(--fb-bg);
+    border: 1px solid var(--fb-rule);
+    border-left: 2px solid var(--fb-accent);
+    border-radius: var(--fb-radius);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+    transition:
+      transform 0.25s ease,
+      opacity 0.25s ease;
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  .copy-toast.hidden {
+    display: none;
+  }
+  .copy-toast svg {
+    width: 14px;
+    height: 14px;
+    color: var(--fb-accent);
+  }
+  .copy-toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+</style><script>(function(){const lang = "en";
+
+  const isTouchDevice = () => {
+    if (typeof window === 'undefined') return false;
+    return (
+      'ontouchstart' in window ||
+      (navigator && navigator.maxTouchPoints > 0) ||
+      window.matchMedia('(pointer: coarse)').matches
+    );
+  };
+
+  // 使用 defer 或 load 事件确保 DOM 就绪
+  document.addEventListener('DOMContentLoaded', () => {
+    if (isTouchDevice()) {
+      // 触摸设备不启用复制功能，避免与点击行为冲突
+      return;
+    }
+
+    let hideTimeout;
+    const alertDiv = document.getElementById('copy-alert');
+
+    // 绑定标题图标
+    // 新版页面只处理正文（.fb-prose），避免给文末栏目标题加复制图标；旧版页面沿用 article
+    const scope = document.querySelector('.fb-prose') ? '.fb-prose' : 'article';
+    document.querySelectorAll(`${scope} h2, ${scope} h3, ${scope} h4, ${scope} h5`).forEach((header) => {
+      // 创建图标容器
+      const copyIcon = document.createElement('span');
+      // 使用更简洁的 Link 图标 SVG
+      copyIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden md:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>`;
+      copyIcon.className = 'copy-icon';
+      copyIcon.style.opacity = '0';
+
+      header.insertBefore(copyIcon, header.firstChild);
+
+      // 悬停显示逻辑
+      header.addEventListener('mouseover', () => (copyIcon.style.opacity = '1'));
+      header.addEventListener('mouseout', () => (copyIcon.style.opacity = '0'));
+
+      // 点击复制逻辑
+      copyIcon.addEventListener('click', () => {
+        const url = window.location.href.split('#')[0] + '#' + header.id;
+
+        navigator.clipboard.writeText(url).then(() => {
+          if (alertDiv) {
+            // 显示动画
+            alertDiv.classList.remove('hidden');
+            // 强制重绘以触发 transition
+            void alertDiv.offsetWidth;
+            alertDiv.classList.add('show');
+
+            // 清除旧定时器
+            if (hideTimeout) clearTimeout(hideTimeout);
+
+            // 3秒后隐藏
+            hideTimeout = setTimeout(() => {
+              alertDiv.classList.remove('show');
+              // 等待动画结束后再 hidden
+              setTimeout(() => {
+                alertDiv.classList.add('hidden');
+              }, 500);
+            }, 3000);
+          }
+        });
+      });
+    });
+  });
+})();</script><script type="module">document.querySelectorAll(document.querySelector(`.fb-prose`)?`.fb-prose`:`article`).forEach(function(e){e.querySelectorAll(`a`).forEach(function(e){e.setAttribute(`target`,`_blank`)})});</script><script>(function(){const baseUrl = "https://fatbobman.com/ads";
+const langSuffix = "en";
+const utmTerm = "weekly164";
+
+  // ========================================
+  // Configuration & Constants
+  // ========================================
+
+  const CACHE_DURATION = 20 * 60 * 1000; // 20 minutes
+  const STALE_THRESHOLD = 24 * 60 * 60 * 1000; // 24 hours - when to force UI refresh
+
+  // 读取 URL 参数用于测试和预览
+  const urlParams = new URLSearchParams(window.location.search);
+  const adIdParam = urlParams.get('adid') || urlParams.get('adId');
+  const sponsorIdParam = urlParams.get('sponsorId');
+  const scheduleIdParam = urlParams.get('scheduleId');
+  const forceUpdateParam = urlParams.get('adForceUpdate') === 'true';
+
+  // 新版设计（<html class="fb">）请求新版广告标记，并使用独立缓存键，避免新旧标记混用
+  const isFbDesign = document.documentElement.classList.contains('fb');
+
+  const isPreviewMode = !!(adIdParam || sponsorIdParam || scheduleIdParam);
+  const effectiveCacheDuration = isPreviewMode ? 60 * 1000 : CACHE_DURATION;
+
+  // Store current ad metadata for click tracking
+  const currentAdMetadata = {
+    version1: null, // .dynamic-ad-card metadata
+    version2: null, // .dynamic-ad-inline metadata
+  };
+
+  // ========================================
+  // Cache Management Functions
+  // ========================================
+
+  /**
+   * Load ad from cache with SWR metadata
+   * @param {string} cacheKey - Cache key
+   * @returns {Object|null} - Cached ad data with metadata or null
+   */
+  function loadFromCache(cacheKey) {
+    try {
+      const cachedData = localStorage.getItem(cacheKey);
+      if (!cachedData) return null;
+
+      const cached = JSON.parse(cachedData);
+
+      // Backward compatibility: handle old cache format
+      if (cached.content && !cached.metadata) {
+        console.log(`[AdsLoader SWR] Old cache format detected for ${cacheKey}, will update`);
+        return null; // Force refresh to get new format
+      }
+
+      return cached;
+    } catch (e) {
+      console.warn(`[AdsLoader SWR] Failed to parse cached ad: ${cacheKey}`, e);
+      localStorage.removeItem(cacheKey);
+      return null;
+    }
+  }
+
+  /**
+   * Save ad to cache with metadata
+   * @param {string} cacheKey - Cache key
+   * @param {string} content - Ad HTML content
+   * @param {Object} metadata - Ad metadata from response headers
+   */
+  function saveToCache(cacheKey, content, metadata) {
+    try {
+      const cacheData = {
+        content: content,
+        metadata: {
+          ...metadata,
+          fetchedAt: Date.now(),
+        },
+      };
+
+      localStorage.setItem(cacheKey, JSON.stringify(cacheData));
+      const cacheMinutes = Math.round(effectiveCacheDuration / 60000);
+      console.log(`[AdsLoader SWR] Saved to cache: ${cacheKey} (${cacheMinutes} min)`, metadata);
+    } catch (e) {
+      console.warn(`[AdsLoader SWR] Failed to save cache: ${cacheKey}`, e);
+    }
+  }
+
+  /**
+   * Extract metadata from response headers
+   * @param {Response} response - Fetch response object
+   * @returns {Object} - Metadata object
+   */
+  function extractMetadata(response) {
+    return {
+      sponsorId: response.headers.get('X-Sponsor-Id') || 'unknown',
+      adId: response.headers.get('X-Ad-Id') || 'unknown',
+      version: parseInt(response.headers.get('X-Ad-Version') || '1'),
+      lang: response.headers.get('X-Ad-Lang') || langSuffix,
+      lastUpdated: response.headers.get('Last-Modified') || new Date().toISOString(),
+      forceUpdate: response.headers.get('X-Force-Update') === 'true',
+      campaign: response.headers.get('X-UTM-Campaign') || null, // Optional UTM campaign
+    };
+  }
+
+  // ========================================
+  // Smart Refresh Logic
+  // ========================================
+
+  /**
+   * Check if two timestamps are on the same UTC calendar day
+   * @param {number} timestamp1 - First timestamp (milliseconds)
+   * @param {number} timestamp2 - Second timestamp (milliseconds)
+   * @returns {boolean} - True if same UTC day
+   */
+  function isSameUTCDay(timestamp1, timestamp2) {
+    const d1 = new Date(timestamp1);
+    const d2 = new Date(timestamp2);
+    return (
+      d1.getUTCFullYear() === d2.getUTCFullYear() &&
+      d1.getUTCMonth() === d2.getUTCMonth() &&
+      d1.getUTCDate() === d2.getUTCDate()
+    );
+  }
+
+  /**
+   * Decide if UI should be refreshed based on cache age and ad changes
+   * @param {Object|null} cached - Cached ad data with metadata
+   * @param {Object} newMetadata - New ad metadata from server
+   * @returns {boolean} - True if UI should be refreshed
+   */
+  function shouldRefreshUI(cached, newMetadata) {
+    // Rule 1: No cache -> always render (first load)
+    if (!cached || !cached.metadata) {
+      console.log('[AdsLoader SWR] No cache, will render immediately');
+      return true;
+    }
+
+    // Rule 2: Force update parameter -> always refresh
+    if (forceUpdateParam || newMetadata.forceUpdate) {
+      console.log('[AdsLoader SWR] Force update detected, will refresh UI');
+      return true;
+    }
+
+    const cachedMeta = cached.metadata;
+    const cacheAge = Date.now() - cachedMeta.fetchedAt;
+
+    // Rule 3: Sponsor changed -> always refresh (different advertiser)
+    if (cachedMeta.sponsorId !== newMetadata.sponsorId) {
+      console.log(
+        `[AdsLoader SWR] Sponsor changed: ${cachedMeta.sponsorId} → ${newMetadata.sponsorId}, will refresh UI`
+      );
+      return true;
+    }
+
+    // Rule 4: UTC date changed -> always refresh (ad schedule switches by calendar day)
+    if (!isSameUTCDay(cachedMeta.fetchedAt, Date.now())) {
+      const cachedDate = new Date(cachedMeta.fetchedAt).toISOString().split('T')[0];
+      const currentDate = new Date().toISOString().split('T')[0];
+      console.log(`[AdsLoader SWR] UTC date changed: ${cachedDate} → ${currentDate}, will refresh UI`);
+      return true;
+    }
+
+    // Rule 5: Cache older than 24 hours -> always refresh
+    if (cacheAge > STALE_THRESHOLD) {
+      console.log(`[AdsLoader SWR] Cache very old (${Math.round(cacheAge / 3600000)}h), will refresh UI`);
+      return true;
+    }
+
+    // Rule 6: Ad ID changed (same sponsor, different version) -> refresh if old, else silent update
+    if (cachedMeta.adId !== newMetadata.adId) {
+      console.log(
+        `[AdsLoader SWR] Ad changed but cache fresh (${Math.round(cacheAge / 60000)}min), will update silently`
+      );
+      return false; // Silent update
+    }
+
+    // Rule 7: Default - silent update
+    console.log(`[AdsLoader SWR] Cache fresh (${Math.round(cacheAge / 60000)}min old), will update silently`);
+    return false;
+  }
+
+  // ========================================
+  // UTM Parameters Injection
+  // ========================================
+
+  /**
+   * Inject UTM parameters to all links in ad HTML
+   * Only applies to non-default ads (sponsored ads)
+   * @param {string} html - Ad HTML content
+   * @param {Object} metadata - Ad metadata (sponsorId, campaign, version, etc.)
+   * @returns {string} - Modified HTML with UTM parameters
+   */
+  function injectUTMParameters(html, metadata) {
+    // Skip UTM injection for default ads
+    if (metadata.sponsorId === 'default') {
+      return html;
+    }
+
+    // Create temporary container to parse HTML
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = html;
+
+    // Find all links
+    const links = tempDiv.querySelectorAll('a[href]');
+
+    if (links.length === 0) {
+      return html; // No links found, return original HTML
+    }
+
+    // Build UTM parameters
+    const utmParams = {
+      utm_source: 'fatbobman',
+      utm_medium: 'blog',
+      utm_content: metadata.version === 2 ? 'post-header' : 'post-footer',
+    };
+
+    // Add campaign if available
+    if (metadata.campaign) {
+      utmParams.utm_campaign = metadata.campaign;
+    }
+
+    // Add term if available
+    if (utmTerm) {
+      utmParams.utm_term = utmTerm;
+    }
+
+    // Inject UTM parameters to each link
+    links.forEach((link) => {
+      // 页内锚点（如默认广告的 #subscript 订阅入口）保持原样，交给页面脚本处理
+      if (link.getAttribute('href').startsWith('#')) return;
+      try {
+        const url = new URL(link.href);
+
+        // Add each UTM parameter
+        Object.entries(utmParams).forEach(([key, value]) => {
+          url.searchParams.set(key, value);
+        });
+
+        link.href = url.toString();
+      } catch (e) {
+        // Invalid URL, skip
+        console.warn('[AdsLoader SWR] Skipping invalid URL:', link.href, e);
+      }
+    });
+
+    console.log('[AdsLoader SWR] Injected UTM parameters:', utmParams, `(${links.length} link(s))`);
+    return tempDiv.innerHTML;
+  }
+
+  // ========================================
+  // GA4 Click Tracking
+  // ========================================
+
+  /**
+   * Track ad click in Google Analytics 4 via GTM dataLayer
+   * @param {string} destinationUrl - Click destination URL
+   * @param {Object} metadata - Ad metadata
+   */
+  function trackAdClick(destinationUrl, metadata) {
+    // Initialize dataLayer if not exists (works with both regular GTM and Partytown)
+    window.dataLayer = window.dataLayer || [];
+
+    // Build event data based on ad type
+    const eventData = {
+      event: 'ad_click',
+      destination_url: destinationUrl,
+    };
+
+    if (metadata.sponsorId === 'default') {
+      // Default ad: simple tracking with position only
+      eventData.content_type = 'default_ad';
+      eventData.ad_position = metadata.version === 2 ? 'post-header' : 'post-footer';
+    } else {
+      // Sponsored ad: detailed tracking
+      eventData.content_type = 'sponsored_ad';
+      eventData.ad_position = metadata.version === 2 ? 'post-header' : 'post-footer';
+      eventData.sponsor_id = metadata.sponsorId;
+      eventData.ad_id = metadata.adId;
+      eventData.ad_version = metadata.version;
+      eventData.ad_lang = metadata.lang;
+    }
+
+    // Push event to dataLayer for GTM
+    window.dataLayer.push(eventData);
+    console.log('[AdsLoader SWR] Ad click tracked (dataLayer):', eventData);
+  }
+
+  /**
+   * Attach click tracking to ad links (reads metadata dynamically from currentAdMetadata)
+   * @param {string} containerSelector - Container selector
+   * @param {string} version - 'version1' or 'version2' key in currentAdMetadata
+   */
+  function attachClickTracking(containerSelector, version) {
+    const containers = document.querySelectorAll(containerSelector);
+    if (containers.length === 0) return;
+
+    containers.forEach((container) => {
+      // Use event delegation to handle dynamically loaded ads
+      container.addEventListener(
+        'click',
+        (event) => {
+          // Find the clicked link (or parent link)
+          const link = event.target.closest('a[href]');
+          if (!link) return;
+
+          // Get current metadata dynamically (always up-to-date)
+          const metadata = currentAdMetadata[version];
+          if (!metadata) {
+            console.warn(`[AdsLoader SWR] No metadata available for ${version}, skipping tracking`);
+            return;
+          }
+
+          // Track the click
+          trackAdClick(link.href, metadata);
+        },
+        { capture: false, passive: true }
+      );
+    });
+
+    console.log(`[AdsLoader SWR] Click tracking attached to ${containers.length} container(s): ${containerSelector}`);
+  }
+
+  // ========================================
+  // Ad Loading & Rendering
+  // ========================================
+
+  /**
+   * Render ad to containers
+   * @param {string} html - Ad HTML content
+   * @param {string} containerSelector - Container selector
+   * @param {Object} metadata - Ad metadata for tracking
+   * @param {string} reason - Reason for rendering (for logging)
+   */
+  function renderAd(html, containerSelector, metadata, reason = 'unknown') {
+    const containers = document.querySelectorAll(containerSelector);
+    if (containers.length === 0) {
+      console.warn(`[AdsLoader SWR] No containers found: ${containerSelector}`);
+      return;
+    }
+
+    containers.forEach((container) => {
+      container.innerHTML = html;
+    });
+
+    // Store metadata for this version
+    if (containerSelector === '.dynamic-ad-card') {
+      currentAdMetadata.version1 = metadata;
+    } else if (containerSelector === '.dynamic-ad-inline') {
+      currentAdMetadata.version2 = metadata;
+    }
+
+    console.log(`[AdsLoader SWR] Rendered ad to ${containers.length} container(s): ${containerSelector} (${reason})`);
+  }
+
+  /**
+   * Fetch ad from server
+   * @param {number} version - Ad version (1 or 2)
+   * @param {string} cacheKey - Cache key
+   * @param {string} containerSelector - Container selector
+   * @param {Object|null} cached - Cached ad data (if any)
+   */
+  async function fetchAd(version, cacheKey, containerSelector, cached) {
+    // Build URL with parameters
+    const params = new URLSearchParams({
+      lang: langSuffix,
+      version: version.toString(),
+    });
+
+    // Add test/preview parameters
+    if (adIdParam) params.append('adId', adIdParam);
+    if (sponsorIdParam) params.append('sponsorId', sponsorIdParam);
+    if (scheduleIdParam) params.append('scheduleId', scheduleIdParam);
+    if (forceUpdateParam) params.append('adForceUpdate', 'true');
+    if (isFbDesign) params.append('design', 'fb');
+
+    const url = `${baseUrl}?${params.toString()}`;
+    const previewTag = isPreviewMode ? ' [PREVIEW MODE]' : '';
+    console.log(`[AdsLoader SWR] Fetching ad: ${url}${previewTag}`);
+
+    try {
+      const response = await fetch(url, {
+        headers: { Accept: 'text/html' },
+        cache: 'no-cache',
+      });
+
+      // Validate HTTP status
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      }
+
+      // Validate required metadata headers
+      const sponsorId = response.headers.get('X-Sponsor-Id');
+      const adId = response.headers.get('X-Ad-Id');
+
+      if (!sponsorId || !adId || sponsorId === 'null' || adId === 'null') {
+        console.warn('[AdsLoader SWR] Invalid response: missing or null metadata headers');
+        throw new Error('Invalid ad response: missing metadata headers');
+      }
+
+      const content = await response.text();
+      const metadata = extractMetadata(response);
+
+      // Inject UTM parameters for sponsored ads
+      const processedContent = injectUTMParameters(content, metadata);
+
+      console.log('[AdsLoader SWR] Server response metadata:', metadata);
+
+      // Decide if UI should be refreshed
+      const shouldRefresh = shouldRefreshUI(cached, metadata);
+
+      // Always update cache (with UTM-enhanced content)
+      saveToCache(cacheKey, processedContent, metadata);
+
+      // Conditionally refresh UI (with UTM-enhanced content)
+      if (shouldRefresh) {
+        renderAd(
+          processedContent,
+          containerSelector,
+          metadata,
+          shouldRefresh === true && !cached ? 'initial load' : 'smart refresh'
+        );
+      } else {
+        console.log(`[AdsLoader SWR] UI kept as-is, updated cache for next visit`);
+      }
+    } catch (error) {
+      console.error(`[AdsLoader SWR] Error loading ad (version ${version}):`, error);
+
+      // Smart fallback strategy based on cached ad type
+      if (cached && cached.metadata) {
+        if (cached.metadata.sponsorId === 'default') {
+          // Default ad: keep displaying cached content (own content, safe to show when stale)
+          console.log('[AdsLoader SWR] Fetch failed, keeping default ad cache');
+          // UI already shows cached content, no action needed
+        } else {
+          // Sponsored ad: clear display (avoid showing expired paid ads)
+          console.log('[AdsLoader SWR] Fetch failed, clearing sponsored ad to avoid showing stale content');
+          const emptyMetadata = { sponsorId: 'error', version: version };
+          renderAd('', containerSelector, emptyMetadata, 'error-clear');
+        }
+      } else {
+        // No cache: leave blank
+        console.log('[AdsLoader SWR] Fetch failed with no cache, leaving blank');
+      }
+    }
+  }
+
+  /**
+   * Load ad with SWR strategy
+   * @param {number} version - Ad version
+   * @param {string} cacheKey - Cache key
+   * @param {string} containerSelector - Container selector
+   */
+  function loadAd(version, cacheKey, containerSelector) {
+    // Check if containers exist
+    const containers = document.querySelectorAll(containerSelector);
+    if (containers.length === 0) {
+      console.log(`[AdsLoader SWR] No containers found for ${containerSelector}, skipping version ${version}`);
+      return;
+    }
+
+    // Step 1: Load from cache if available
+    const cached = loadFromCache(cacheKey);
+    if (cached && cached.content) {
+      console.log(`[AdsLoader SWR] Displaying cached ad: ${cacheKey}`, cached.metadata);
+      // Inject UTM parameters to cached content (in case it's from old cache without UTM)
+      const processedCachedContent = injectUTMParameters(cached.content, cached.metadata);
+      renderAd(processedCachedContent, containerSelector, cached.metadata, 'from cache');
+    } else {
+      console.log(`[AdsLoader SWR] No cache available for ${cacheKey}, will show blank until loaded`);
+    }
+
+    // Step 2: Fetch from server in background
+    fetchAd(version, cacheKey, containerSelector, cached);
+  }
+
+  // ========================================
+  // Initialization
+  // ========================================
+
+  function initAds() {
+    console.log('[AdsLoader SWR] Initializing ad loading with Stale-While-Revalidate strategy...');
+    console.log(
+      `[AdsLoader SWR] Config: cacheDuration=${effectiveCacheDuration / 60000}min, staleThreshold=${STALE_THRESHOLD / 3600000}h`
+    );
+
+    if (isPreviewMode) {
+      const params = [];
+      if (adIdParam) params.push(`adId=${adIdParam}`);
+      if (sponsorIdParam) params.push(`sponsorId=${sponsorIdParam}`);
+      if (scheduleIdParam) params.push(`scheduleId=${scheduleIdParam}`);
+      console.log(`[AdsLoader SWR] 🔍 PREVIEW MODE: ${params.join(', ')}`);
+    }
+
+    if (forceUpdateParam) {
+      console.log('[AdsLoader SWR] 🔄 FORCE UPDATE MODE: UI will always refresh');
+    }
+
+    // Generate cache keys (include test params to avoid conflicts)
+    const cacheKeySuffix = langSuffix + (adIdParam || sponsorIdParam || scheduleIdParam || '');
+    const cacheKeyDesign = isFbDesign ? '-fb' : '';
+    const cacheKeyCard = 'dynamicAdCardSWR-' + cacheKeySuffix + cacheKeyDesign;
+    const cacheKeyInline = 'dynamicAdInlineSWR-' + cacheKeySuffix + cacheKeyDesign;
+
+    // Load both ad versions
+    loadAd(1, cacheKeyCard, '.dynamic-ad-card');
+    loadAd(2, cacheKeyInline, '.dynamic-ad-inline');
+
+    // Attach click tracking event listeners (after ads are loaded)
+    // These will dynamically read metadata from currentAdMetadata
+    attachClickTracking('.dynamic-ad-card', 'version1');
+    attachClickTracking('.dynamic-ad-inline', 'version2');
+  }
+
+  // Start loading when page is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAds);
+  } else {
+    initAds();
+  }
+})();</script><script type="module" src="/_astro/WeeklyIssueLayout.astro_astro_type_script_index_0_lang.BRC20VDP.js"></script></main><footer class="site-footer" id="page-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/en/"><svg class="brand-mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="var(--fb-accent)"></rect><g fill="var(--fb-bg)"><rect x="5" y="7" width="2" height="18"></rect><rect x="9" y="7" width="4" height="18"></rect><rect x="5" y="7" width="8" height="2"></rect><rect x="5" y="13" width="8" height="2"></rect><rect x="5" y="19" width="8" height="2"></rect><rect x="15" y="11" width="12" height="2"></rect><rect x="21" y="5" width="4" height="22"></rect><circle cx="17" cy="18" r="2"></circle></g></svg><span class="brand-name">Fatbobman&#39;s Blog</span></a><span class="tagline" lang="en">Notes on Swift, written slowly.</span></div><ul class="footer-links"><li><a href="/rss.xml">RSS</a></li><li><a href="https://weekly.fatbobman.com/welcome" target="_blank" rel="noopener">Newsletter</a></li><li><a href="https://x.com/fatbobman" target="_blank" rel="noopener me">X</a></li><li><a href="https://github.com/fatbobman" target="_blank" rel="noopener me">GitHub</a></li><li><a href="/en/sponsorship/">Promote on Blog</a></li><li><a href="/en/about/">About</a></li></ul><div class="footer-bottom meta"><span>© 2021–2026 Fatbobman（肘子）</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">辽ICP备20006550号-1</a></div></div></footer><dialog id="subscribe-dialog" class="subscribe-dialog" aria-labelledby="subscribe-dialog-title" tabindex="-1"><div class="subscribe-dialog-inner"><div class="subscribe-dialog-head"><div><span class="label">Newsletter</span><h2 id="subscribe-dialog-title">Subscribe to Fatbobman&#39;s Swift Weekly</h2></div><button class="icon-btn" type="button" aria-label="Close" data-dialog-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="m6 6 12 12M18 6 6 18" />
+</svg></button></div><div class="subscribe-embed" data-state="idle"><div class="subscribe-skeleton" aria-hidden="true"><span class="sk-avatar"></span><span class="sk-line sk-title"></span><span class="sk-line"></span><span class="sk-line sk-short"></span><span class="sk-form"><span class="sk-input"></span><span class="sk-button"></span></span></div><iframe class="subscribe-dialog-frame" title="Fatbobman's Swift Weekly" data-src="https://weekly.fatbobman.com/embed" frameborder="0" scrolling="no"></iframe></div><p class="subscribe-slow meta" hidden><a class="text-link" href="https://weekly.fatbobman.com/subscribe" target="_blank" rel="noopener">Taking a while? Open the subscribe page →</a></p><p class="subscribe-dialog-foot meta">Weekly · Free · Unsubscribe anytime</p></div></dialog><script>(function(){const lang = "en";
+const searchText = "Search...";
+const runSearchModuleUrl = "/_astro/runsearch.DcFHoPgU.js";
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const button = document.getElementById('docsearch');
+    if (!button) {
+      return;
+    }
+
+    let docsearchScriptPromise = null;
+    let initialized = false;
+
+    const loadDocsearchLibrary = () => {
+      if (typeof window !== 'undefined' && typeof window.docsearch === 'function') {
+        return Promise.resolve();
+      }
+      if (!docsearchScriptPromise) {
+        docsearchScriptPromise = new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://cdn.jsdelivr.net/npm/@docsearch/js@3.8.3';
+          script.defer = true;
+          script.onload = () => resolve();
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+      }
+      return docsearchScriptPromise;
+    };
+
+    const handleFirstClick = async (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+
+      try {
+        // Load DocSearch library
+        await loadDocsearchLibrary();
+
+        // Import and execute search module
+        const module = await import(runSearchModuleUrl);
+
+        // openSearch will call initSearch internally, so we don't need to call both
+        await module.openSearch(lang, searchText);
+
+        // Remove the first-click listener after successful initialization
+        button.removeEventListener('click', handleFirstClick, true);
+        initialized = true;
+      } catch (error) {
+        console.error('Failed to initialize DocSearch:', error);
+      }
+    };
+
+    button.addEventListener('click', handleFirstClick, true);
+  });
+})();</script><!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5C7N4MF5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) --><script type="module" src="/_astro/SiteLayout.astro_astro_type_script_index_0_lang.Bc1wySa8.js"></script></body></html>
