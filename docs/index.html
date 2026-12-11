@@ -12,15 +12,26 @@
       j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
       })(window,document,'script','dataLayer','GTM-5C7N4MF5');</script><!-- End Google Tag Manager --><script>
-      // 首屏前应用主题，避免闪烁（键与取值：color-theme = light | dark，缺省跟随系统）
-      try {
-        var stored = localStorage.getItem('color-theme');
-        if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      // 首屏前应用主题，避免闪烁（优先读 localStorage，缺失或不可用时回退同域 Cookie）
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem('color-theme');
+        } catch (e) {
+          /* 存储不可用时回退 Cookie */
+        }
+        if (stored !== 'light' && stored !== 'dark') {
+          try {
+            var m = document.cookie.match(/(?:^|;\s*)color-theme=(light|dark)(?:;|$)/);
+            if (m) stored = m[1];
+          } catch (e) {
+            /* Cookie 不可用时跟随系统 */
+          }
+        }
+        if (stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.classList.add('dark');
         }
-      } catch (e) {
-        /* 存储不可用时跟随系统 */
-      }
+      })();
     </script><script type='application/ld+json'>{
   "@context": "https://schema.org",
   "@type": "Person",

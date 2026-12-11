@@ -12,17 +12,27 @@
       j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
       })(window,document,'script','dataLayer','GTM-5C7N4MF5');</script><!-- End Google Tag Manager --><script>
-      // 首屏前应用主题，避免闪烁（键与取值和旧版一致：color-theme = light | dark，缺省跟随系统）
-      try {
-        var stored = localStorage.getItem('color-theme');
+      // 首屏前应用主题，避免闪烁（优先读 localStorage，缺失或不可用时回退同域 Cookie）
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem('color-theme');
+        } catch (e) {
+          /* 存储不可用时回退 Cookie */
+        }
+        if (stored !== 'light' && stored !== 'dark') {
+          try {
+            var m = document.cookie.match(/(?:^|;\s*)color-theme=(light|dark)(?:;|$)/);
+            if (m) stored = m[1];
+          } catch (e) {
+            /* Cookie 不可用时跟随系统 */
+          }
+        }
         document.documentElement.dataset.themeMode = stored === 'light' || stored === 'dark' ? stored : 'system';
-        if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        if (stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.classList.add('dark');
         }
-      } catch (e) {
-        /* 存储不可用时跟随系统 */
-        document.documentElement.dataset.themeMode = 'system';
-      }
+      })();
     </script><script type='application/ld+json'>{
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -1402,4 +1412,4 @@ const runSearchModuleUrl = "/_astro/runsearch.DcFHoPgU.js";
 
     button.addEventListener('click', handleFirstClick, true);
   });
-})();</script><!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5C7N4MF5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) --><script type="module" src="/_astro/SiteLayout.astro_astro_type_script_index_0_lang.BHRnPwpV.js"></script></body></html>
+})();</script><!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5C7N4MF5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) --><script type="module" src="/_astro/SiteLayout.astro_astro_type_script_index_0_lang.DLa2L4zo.js"></script></body></html>
