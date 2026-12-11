@@ -182,7 +182,7 @@
 <p>在 <a href="https://www.reddit.com/r/swift/comments/1on3ry9/visualdiffer_rewritten_in_swift_62/" rel="noreferrer noopener">Reddit</a> 上，作者坦言自己依旧非常欣赏 Objective-C，但 Swift 的潜力让他愿意承受迁移的巨大成本。UI 层（特别是 NSTableView 与 delegate 模式）的重写过程尤为艰难，早期充满了并发属性标注，但随着理解加深，Swift 的优势逐渐显现。</p>
 <hr/>
 <h3 id="fswatcher高性能的-swift-原生文件系统监控库"><a href="https://l.fatbobman.com/w0111-08" rel="noreferrer noopener">FSWatcher：高性能的 Swift 原生文件系统监控库</a></h3>
-<p><a href="https://x.com/okooo5km?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">十里</a> 在开发图片压缩工具 <a href="https://zipic.app?utm_source=fatbobman%20weekly%20issue%20111&amp;utm_medium=web" rel="noreferrer noopener">Zipic</a> 时，需要实时感知图片文件变化以便进行及时处理，为此开发了 FSWatcher。这是一个基于 macOS/iOS 底层 kqueue 机制的文件系统监控库，采用事件驱动而非轮询方式，资源消耗极低。</p>
+<p><a href="https://x.com/okooo5km?utm_source=Fatbobman%20Blog&amp;utm_medium=web" rel="noreferrer noopener">十里</a> 在开发图片压缩工具 <a href="https://l.fatbobman.com/zipic?utm_source=fatbobman%20weekly%20issue%20111&amp;utm_medium=web" rel="noreferrer noopener">Zipic</a> 时，需要实时感知图片文件变化以便进行及时处理，为此开发了 FSWatcher。这是一个基于 macOS/iOS 底层 kqueue 机制的文件系统监控库，采用事件驱动而非轮询方式，资源消耗极低。</p>
 <p>核心特性：</p>
 <ul>
 <li>🎯 <strong>智能过滤</strong>：支持按文件类型、大小、修改时间等多维度过滤，并可链式组合</li>
