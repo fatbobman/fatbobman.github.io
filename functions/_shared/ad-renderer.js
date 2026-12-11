@@ -404,11 +404,7 @@ export function renderAdFb(adData, lang = 'zh', style = 1) {
   const featItems = (Array.isArray(features) ? features : []).map(renderFeatureFb).filter(Boolean);
   const featsHtml = featItems.length ? `\n      <ul class="sponsor-feats">${featItems.join('')}</ul>` : '';
 
-  const becomeText = sponsorLinkText || (isZh ? '成为赞助商' : 'Become a sponsor');
-  const becomeHtml =
-    showSponsorLink !== false
-      ? `\n    <a class="sponsor-become" href="/en/sponsorship/">${escapeHtml(becomeText)} →</a>`
-      : '';
+  const becomeHtml = '';
 
   return `
 <div class="sponsor${isInline ? ' sponsor-inline' : ''}" role="group" aria-label="${escapeHtml(groupLabel)}">
