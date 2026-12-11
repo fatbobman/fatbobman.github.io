@@ -8,7 +8,7 @@
 import { requireAuth } from '../../_shared/auth.js';
 
 export async function onRequest(context) {
-  const { request } = context;
+  const { request, env } = context;
 
   // Only allow GET requests
   if (request.method !== 'GET') {
@@ -19,7 +19,7 @@ export async function onRequest(context) {
   }
 
   // Check authentication
-  const authError = requireAuth(request);
+  const authError = await requireAuth(request, env);
   if (authError) return authError;
 
   // If authenticated, return success

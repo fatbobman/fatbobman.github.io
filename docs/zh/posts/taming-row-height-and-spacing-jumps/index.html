@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh" class="fb long-read"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="sitemap" href="/sitemap-index.xml"><style>@font-face{font-family:Newsreader-a8c74b6b0121502a;src:url("/_astro/fonts/6e9eb6a43d052e14.woff2") format("woff2");font-display:swap;font-weight:200 800;font-style:normal;}@font-face{font-family:Newsreader-a8c74b6b0121502a;src:url("/_astro/fonts/41451b6ab632259b.woff2") format("woff2");font-display:swap;font-weight:200 800;font-style:italic;}:root{--font-newsreader:Newsreader-a8c74b6b0121502a;}</style><style>@font-face{font-family:"Noto Serif SC-cdd932e967ce8c1d";src:url("/_astro/fonts/16cac4e54ce8f991.woff2") format("woff2");font-display:swap;unicode-range:U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF;font-weight:600;font-style:normal;}@font-face{font-family:"Noto Serif SC-cdd932e967ce8c1d";src:url("/_astro/fonts/4f3e34d4176b1366.woff2") format("woff2");font-display:swap;unicode-range:U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF;font-weight:700;font-style:normal;}:root{--font-noto-serif-sc:"Noto Serif SC-cdd932e967ce8c1d";}</style><link rel="preload" href="/_astro/fonts/4f3e34d4176b1366.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Geist-a983b54ce4e17438;src:url("/_astro/fonts/f528153258489182.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:normal;}@font-face{font-family:"Geist-a983b54ce4e17438 fallback: Arial";src:local("Arial");font-display:swap;font-weight:100 900;font-style:normal;size-adjust:104.7553%;ascent-override:95.9379%;descent-override:28.1609%;line-gap-override:0%;}:root{--font-geist:Geist-a983b54ce4e17438,"Geist-a983b54ce4e17438 fallback: Arial",sans-serif;}</style><style>@font-face{font-family:"Geist Mono-e7d967bee36e1c2c";src:url("/_astro/fonts/d61699fd0c85cd5a.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:normal;}@font-face{font-family:"Geist Mono-e7d967bee36e1c2c fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:100 900;font-style:normal;size-adjust:99.9837%;ascent-override:100.5164%;descent-override:29.5048%;}:root{--font-geist-mono:"Geist Mono-e7d967bee36e1c2c","Geist Mono-e7d967bee36e1c2c fallback: Courier New",monospace;}</style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3e%3cstyle%3e.t{fill:%23c72f1c}.g{fill:%23fbfaf7}@media%20(prefers-color-scheme:dark){.t{fill:%23f0644f}.g{fill:%23191715}}%3c/style%3e%3crect%20class='t'%20width='32'%20height='32'%20rx='7'/%3e%3cg%20class='g'%3e%3crect%20x='5'%20y='7'%20width='2'%20height='18'/%3e%3crect%20x='9'%20y='7'%20width='4'%20height='18'/%3e%3crect%20x='5'%20y='7'%20width='8'%20height='2'/%3e%3crect%20x='5'%20y='13'%20width='8'%20height='2'/%3e%3crect%20x='5'%20y='19'%20width='8'%20height='2'/%3e%3crect%20x='15'%20y='11'%20width='12'%20height='2'/%3e%3crect%20x='21'%20y='5'%20width='4'%20height='22'/%3e%3ccircle%20cx='17'%20cy='18'%20r='2'/%3e%3c/g%3e%3c/svg%3e"><link rel="icon" type="image/png" sizes="32x32" href="/_astro/favicon-32x32.BGDO5fCV.png"><link rel="icon" type="image/png" sizes="16x16" href="/_astro/favicon-16x16.ChYQejMX.png"><link rel="apple-touch-icon" sizes="180x180" href="/_astro/apple-touch-icon.DuKiC5c8.png"><title>用自定义 Layout 化解 SwiftUI List 的行高与间距跳变</title><meta name="description" content="深入剖析 SwiftUI List 行高与间距动画跳变的根本原因，并提供完整的原生解决方案。通过自定义 Layout 协议、状态机解耦与 CollapsibleSpacingVStack，在不依赖 UIKit 的前提下实现 List row 高度与 spacing 的平滑动画过渡。"><meta name="robots" content="index,follow"><link rel="canonical" href="https://fatbobman.com/zh/posts/taming-row-height-and-spacing-jumps/"><meta property="og:title" content="用自定义 Layout 化解 SwiftUI List 的行高与间距跳变"><meta property="og:description" content="深入剖析 SwiftUI List 行高与间距动画跳变的根本原因，并提供完整的原生解决方案。通过自定义 Layout 协议、状态机解耦与 CollapsibleSpacingVStack，在不依赖 UIKit 的前提下实现 List row 高度与 spacing 的平滑动画过渡。"><meta property="og:url" content="https://fatbobman.com/zh/posts/taming-row-height-and-spacing-jumps/"><meta property="og:type" content="article"><meta property="og:image" content="https://og.fatbobman.com/card/taming-row-height-and-spacing-jumps-zh.webp"><meta property="og:locale" content="zh"><meta property="og:site_name" content="fatbobman.com"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@fatbobman"><meta name="twitter:creator" content="@fatbobman"><link rel="alternate" type="application/rss+xml" title="RSS Feed for My Website" href="https://fatbobman.com/zh/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><link rel="alternate" hreflang="zh-CN" href="https://fatbobman.com/zh/posts/taming-row-height-and-spacing-jumps/"><link rel="alternate" hreflang="en" href="https://fatbobman.com/en/posts/taming-row-height-and-spacing-jumps/"><link rel="alternate" hreflang="x-default" href="https://fatbobman.com/en/posts/taming-row-height-and-spacing-jumps/"><script type="text/partytown" src="https://analytics.ahrefs.com/analytics.js" data-key="KF0NNRpbcfyJPzijzZEiOw"></script><script data-partytown-skip="true">
+<!DOCTYPE html><html lang="zh" class="fb long-read"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="sitemap" href="/sitemap-index.xml"><style>@font-face{font-family:Newsreader-a8c74b6b0121502a;src:url("/_astro/fonts/6e9eb6a43d052e14.woff2") format("woff2");font-display:swap;font-weight:200 800;font-style:normal;}@font-face{font-family:Newsreader-a8c74b6b0121502a;src:url("/_astro/fonts/41451b6ab632259b.woff2") format("woff2");font-display:swap;font-weight:200 800;font-style:italic;}:root{--font-newsreader:Newsreader-a8c74b6b0121502a;}</style><style>@font-face{font-family:"Noto Serif SC-cdd932e967ce8c1d";src:url("/_astro/fonts/65a54d53a5eb402c.woff2") format("woff2");font-display:swap;unicode-range:U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF;font-weight:600;font-style:normal;}@font-face{font-family:"Noto Serif SC-cdd932e967ce8c1d";src:url("/_astro/fonts/b1d1635c38276560.woff2") format("woff2");font-display:swap;unicode-range:U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF;font-weight:700;font-style:normal;}:root{--font-noto-serif-sc:"Noto Serif SC-cdd932e967ce8c1d";}</style><link rel="preload" href="/_astro/fonts/b1d1635c38276560.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Geist-a983b54ce4e17438;src:url("/_astro/fonts/f528153258489182.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:normal;}@font-face{font-family:"Geist-a983b54ce4e17438 fallback: Arial";src:local("Arial");font-display:swap;font-weight:100 900;font-style:normal;size-adjust:104.7553%;ascent-override:95.9379%;descent-override:28.1609%;line-gap-override:0%;}:root{--font-geist:Geist-a983b54ce4e17438,"Geist-a983b54ce4e17438 fallback: Arial",sans-serif;}</style><style>@font-face{font-family:"Geist Mono-e7d967bee36e1c2c";src:url("/_astro/fonts/d61699fd0c85cd5a.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:normal;}@font-face{font-family:"Geist Mono-e7d967bee36e1c2c fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:100 900;font-style:normal;size-adjust:99.9837%;ascent-override:100.5164%;descent-override:29.5048%;}:root{--font-geist-mono:"Geist Mono-e7d967bee36e1c2c","Geist Mono-e7d967bee36e1c2c fallback: Courier New",monospace;}</style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3e%3cstyle%3e.t{fill:%23c72f1c}.g{fill:%23fbfaf7}@media%20(prefers-color-scheme:dark){.t{fill:%23f0644f}.g{fill:%23191715}}%3c/style%3e%3crect%20class='t'%20width='32'%20height='32'%20rx='7'/%3e%3cg%20class='g'%3e%3crect%20x='5'%20y='7'%20width='2'%20height='18'/%3e%3crect%20x='9'%20y='7'%20width='4'%20height='18'/%3e%3crect%20x='5'%20y='7'%20width='8'%20height='2'/%3e%3crect%20x='5'%20y='13'%20width='8'%20height='2'/%3e%3crect%20x='5'%20y='19'%20width='8'%20height='2'/%3e%3crect%20x='15'%20y='11'%20width='12'%20height='2'/%3e%3crect%20x='21'%20y='5'%20width='4'%20height='22'/%3e%3ccircle%20cx='17'%20cy='18'%20r='2'/%3e%3c/g%3e%3c/svg%3e"><link rel="icon" type="image/png" sizes="32x32" href="/_astro/favicon-32x32.BGDO5fCV.png"><link rel="icon" type="image/png" sizes="16x16" href="/_astro/favicon-16x16.ChYQejMX.png"><link rel="apple-touch-icon" sizes="180x180" href="/_astro/apple-touch-icon.DuKiC5c8.png"><title>用自定义 Layout 化解 SwiftUI List 的行高与间距跳变</title><meta name="description" content="深入剖析 SwiftUI List 行高与间距动画跳变的根本原因，并提供完整的原生解决方案。通过自定义 Layout 协议、状态机解耦与 CollapsibleSpacingVStack，在不依赖 UIKit 的前提下实现 List row 高度与 spacing 的平滑动画过渡。"><meta name="robots" content="index,follow"><link rel="canonical" href="https://fatbobman.com/zh/posts/taming-row-height-and-spacing-jumps/"><meta property="og:title" content="用自定义 Layout 化解 SwiftUI List 的行高与间距跳变"><meta property="og:description" content="深入剖析 SwiftUI List 行高与间距动画跳变的根本原因，并提供完整的原生解决方案。通过自定义 Layout 协议、状态机解耦与 CollapsibleSpacingVStack，在不依赖 UIKit 的前提下实现 List row 高度与 spacing 的平滑动画过渡。"><meta property="og:url" content="https://fatbobman.com/zh/posts/taming-row-height-and-spacing-jumps/"><meta property="og:type" content="article"><meta property="og:image" content="https://og.fatbobman.com/card/taming-row-height-and-spacing-jumps-zh.webp"><meta property="og:locale" content="zh"><meta property="og:site_name" content="fatbobman.com"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@fatbobman"><meta name="twitter:creator" content="@fatbobman"><link rel="alternate" type="application/rss+xml" title="RSS Feed for My Website" href="https://fatbobman.com/zh/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><link rel="alternate" hreflang="zh-CN" href="https://fatbobman.com/zh/posts/taming-row-height-and-spacing-jumps/"><link rel="alternate" hreflang="en" href="https://fatbobman.com/en/posts/taming-row-height-and-spacing-jumps/"><link rel="alternate" hreflang="x-default" href="https://fatbobman.com/en/posts/taming-row-height-and-spacing-jumps/"><script type="text/partytown" src="https://analytics.ahrefs.com/analytics.js" data-key="KF0NNRpbcfyJPzijzZEiOw"></script><script data-partytown-skip="true">
       var _hmt = _hmt || [];
       (function() {
         var hm = document.createElement("script");
@@ -630,11 +630,13 @@ const utmTerm = "zh/taming-row-height-and-spacing-jumps";
   const sponsorIdParam = urlParams.get('sponsorId');
   const scheduleIdParam = urlParams.get('scheduleId');
   const forceUpdateParam = urlParams.get('adForceUpdate') === 'true';
+  const partnerIdParam = urlParams.get('partnerId'); // 预览：强制某个合作方
+  const partnerParam = urlParams.get('partner'); // 手动指定：不越过已售档期
 
   // 新版设计（<html class="fb">）请求新版广告标记，并使用独立缓存键，避免新旧标记混用
   const isFbDesign = document.documentElement.classList.contains('fb');
 
-  const isPreviewMode = !!(adIdParam || sponsorIdParam || scheduleIdParam);
+  const isPreviewMode = !!(adIdParam || sponsorIdParam || scheduleIdParam || partnerIdParam || partnerParam);
   const effectiveCacheDuration = isPreviewMode ? 60 * 1000 : CACHE_DURATION;
 
   // Store current ad metadata for click tracking
@@ -964,14 +966,98 @@ const utmTerm = "zh/taming-row-height-and-spacing-jumps";
     console.log(`[AdsLoader SWR] Rendered ad to ${containers.length} container(s): ${containerSelector} (${reason})`);
   }
 
+  // ========================================
+  // Partner Pool Selection (默认位合作方)
+  // ========================================
+
+  const PARTNER_STICKY_PREFIX = 'adsPartnerChoice-';
+
+  /**
+   * 拉取当前语言/位置可用的合作方池（浏览器与 CDN 会缓存 10 分钟）
+   */
+  async function fetchPartnerPool(version) {
+    try {
+      const response = await fetch(`${baseUrl}?mode=pool&lang=${langSuffix}&version=${version}`, {
+        headers: { Accept: 'application/json' },
+      });
+      if (!response.ok) return null;
+      const pool = await response.json();
+      return pool && Array.isArray(pool.partners) ? pool : null;
+    } catch (error) {
+      console.warn('[AdsLoader SWR] Failed to load partner pool:', error);
+      return null;
+    }
+  }
+
+  function weightedPickPartner(partners) {
+    const total = partners.reduce((sum, item) => sum + Math.max(1, Number(item.weight) || 1), 0);
+    let tick = Math.random() * total;
+    for (const partner of partners) {
+      tick -= Math.max(1, Number(partner.weight) || 1);
+      if (tick < 0) return partner.id;
+    }
+    return partners[partners.length - 1].id;
+  }
+
+  function partnerStickyKey(version) {
+    return PARTNER_STICKY_PREFIX + langSuffix + '-' + version + (isFbDesign ? '-fb' : '');
+  }
+
+  /**
+   * 读取未过期的选择（同步，不发请求）
+   */
+  function readStickyPartner(version) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(partnerStickyKey(version)) || 'null');
+      if (saved && saved.id && Number(saved.until) > Date.now()) return saved.id;
+    } catch (error) {
+      console.warn('[AdsLoader SWR] Failed to read partner choice:', error);
+    }
+    return null;
+  }
+
+  /**
+   * 决定本次展示哪个合作方：
+   * 1. URL 强制（预览）
+   * 2. localStorage 中未过期的选择（默认 6 小时，避免翻页换广告）
+   * 3. 按权重重新抽签并写入 localStorage
+   * @returns {Promise<string|null>}
+   */
+  async function resolvePartner(version) {
+    if (partnerIdParam) return partnerIdParam;
+    if (partnerParam) return partnerParam;
+
+    const sticky = readStickyPartner(version);
+    if (sticky) return sticky;
+
+    const pool = await fetchPartnerPool(version);
+    if (!pool || pool.partners.length === 0) return null;
+
+    const rotationHours = Number(pool.settings && pool.settings.rotationHours) || 6;
+    const now = Date.now();
+    const id = weightedPickPartner(pool.partners);
+
+    try {
+      localStorage.setItem(
+        partnerStickyKey(version),
+        JSON.stringify({ id, at: now, until: now + rotationHours * 3600 * 1000 })
+      );
+    } catch (error) {
+      console.warn('[AdsLoader SWR] Failed to save partner choice:', error);
+    }
+    console.log('[AdsLoader SWR] Partner selected for ' + rotationHours + 'h:', id);
+    return id;
+  }
+
   /**
    * Fetch ad from server
    * @param {number} version - Ad version (1 or 2)
    * @param {string} cacheKey - Cache key
    * @param {string} containerSelector - Container selector
    * @param {Object|null} cached - Cached ad data (if any)
+   * @param {string|null} partner - Selected partner id
    */
-  async function fetchAd(version, cacheKey, containerSelector, cached) {
+  async function fetchAd(version, cacheKey, containerSelector, cached, partner) {
     // Build URL with parameters
     const params = new URLSearchParams({
       lang: langSuffix,
@@ -982,6 +1068,8 @@ const utmTerm = "zh/taming-row-height-and-spacing-jumps";
     if (adIdParam) params.append('adId', adIdParam);
     if (sponsorIdParam) params.append('sponsorId', sponsorIdParam);
     if (scheduleIdParam) params.append('scheduleId', scheduleIdParam);
+    if (partnerIdParam) params.append('partnerId', partnerIdParam);
+    if (partner && !partnerIdParam) params.append('partner', partner);
     if (forceUpdateParam) params.append('adForceUpdate', 'true');
     if (isFbDesign) params.append('design', 'fb');
 
@@ -1062,7 +1150,7 @@ const utmTerm = "zh/taming-row-height-and-spacing-jumps";
    * @param {string} cacheKey - Cache key
    * @param {string} containerSelector - Container selector
    */
-  function loadAd(version, cacheKey, containerSelector) {
+  async function loadAd(version, cacheKey, containerSelector) {
     // Check if containers exist
     const containers = document.querySelectorAll(containerSelector);
     if (containers.length === 0) {
@@ -1070,8 +1158,12 @@ const utmTerm = "zh/taming-row-height-and-spacing-jumps";
       return;
     }
 
+    // Resolve partner first: cache key must include it so two partners never share a cache entry
+    const partner = await resolvePartner(version);
+    const effectiveCacheKey = partner ? `${cacheKey}-${partner}` : cacheKey;
+
     // Step 1: Load from cache if available
-    const cached = loadFromCache(cacheKey);
+    const cached = loadFromCache(effectiveCacheKey);
     if (cached && cached.content) {
       console.log(`[AdsLoader SWR] Displaying cached ad: ${cacheKey}`, cached.metadata);
       // Inject UTM parameters to cached content (in case it's from old cache without UTM)
@@ -1082,7 +1174,7 @@ const utmTerm = "zh/taming-row-height-and-spacing-jumps";
     }
 
     // Step 2: Fetch from server in background
-    fetchAd(version, cacheKey, containerSelector, cached);
+    fetchAd(version, effectiveCacheKey, containerSelector, cached, partner);
   }
 
   // ========================================
@@ -1114,8 +1206,8 @@ const utmTerm = "zh/taming-row-height-and-spacing-jumps";
     const cacheKeyInline = 'dynamicAdInlineSWR-' + cacheKeySuffix + cacheKeyDesign;
 
     // Load both ad versions
-    loadAd(1, cacheKeyCard, '.dynamic-ad-card');
-    loadAd(2, cacheKeyInline, '.dynamic-ad-inline');
+    void loadAd(1, cacheKeyCard, '.dynamic-ad-card');
+    void loadAd(2, cacheKeyInline, '.dynamic-ad-inline');
 
     // Attach click tracking event listeners (after ads are loaded)
     // These will dynamically read metadata from currentAdMetadata

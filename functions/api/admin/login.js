@@ -4,7 +4,7 @@
  * Body: { password: "xxx" }
  */
 
-import { verifyPassword, createSessionCookie } from '../../_shared/auth.js';
+import { verifyPassword, createSessionToken, createSessionCookie } from '../../_shared/auth.js';
 
 export async function onRequest(context) {
   const { request, env } = context;
@@ -38,10 +38,8 @@ export async function onRequest(context) {
       });
     }
 
-    // Generate session token
-    const sessionToken = `session_${Date.now()}_${Math.random().toString(36).substring(2)}`;
+    const sessionToken = await createSessionToken(env);
 
-    // Set cookie and return success
     return new Response(JSON.stringify({ success: true }), {
       status: 200,
       headers: {

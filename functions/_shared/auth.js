@@ -1,28 +1,100 @@
 /**
  * Authentication utilities for Edge Functions
- * Simple password-based authentication with session cookies
+ *
+ * Session cookie is a signed token: session.<base64url(payload)>.<hmac>
+ * - payload: { exp: <ms timestamp> }
+ * - signature: HMAC-SHA256(payload, ADMIN_PASSWORD | ADMIN_SECRET)
+ *
+ * 2026-12：早期实现只检查 cookie 是否以 "session_" 开头，任何人伪造 cookie
+ * 都能调用管理员接口。现在改为签名校验，旧 cookie 会在下次登录时自动失效。
  */
-
-// Admin password - should be set in environment variable
-const ADMIN_PASSWORD = 'your-secure-password-here'; // TODO: 从环境变量读取
 
 // Session duration: 24 hours
 const SESSION_DURATION = 24 * 60 * 60 * 1000;
+const SESSION_COOKIE = 'admin_session';
 
-/**
- * Generate a simple session token
- */
-function generateSessionToken() {
-  return `session_${Date.now()}_${Math.random().toString(36).substring(2)}`;
+// Only used when neither ADMIN_SECRET nor ADMIN_PASSWORD is configured (local dev)
+const FALLBACK_SECRET = 'fatblog-local-dev-secret';
+
+// Admin password fallback for local development
+const ADMIN_PASSWORD = 'your-secure-password-here';
+
+function getSecret(env) {
+  return (env && (env.ADMIN_SECRET || env.ADMIN_PASSWORD)) || FALLBACK_SECRET;
+}
+
+function base64UrlEncodeBytes(bytes) {
+  const arr = new Uint8Array(bytes);
+  let binary = '';
+  for (let i = 0; i < arr.length; i += 1) {
+    binary += String.fromCharCode(arr[i]);
+  }
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64UrlEncodeText(text) {
+  return base64UrlEncodeBytes(new TextEncoder().encode(text));
+}
+
+function base64UrlDecodeText(value) {
+  const normalized = value.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = normalized + '='.repeat((4 - (normalized.length % 4)) % 4);
+  const binary = atob(padded);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+async function sign(payload, secret) {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const signature = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(payload));
+  return base64UrlEncodeBytes(signature);
+}
+
+function timingSafeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 1) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+function parseCookies(request) {
+  const cookieHeader = request.headers.get('Cookie');
+  if (!cookieHeader) return {};
+  return Object.fromEntries(
+    cookieHeader.split(';').map((part) => {
+      const index = part.indexOf('=');
+      if (index === -1) return [part.trim(), ''];
+      return [part.slice(0, index).trim(), part.slice(index + 1).trim()];
+    })
+  );
 }
 
 /**
  * Verify password
  */
 export function verifyPassword(password, envPassword) {
-  // Use environment variable if available, otherwise use default
   const correctPassword = envPassword || ADMIN_PASSWORD;
-  return password === correctPassword;
+  return typeof password === 'string' && password.length > 0 && password === correctPassword;
+}
+
+/**
+ * Create a signed session token
+ */
+export async function createSessionToken(env) {
+  const payload = base64UrlEncodeText(JSON.stringify({ exp: Date.now() + SESSION_DURATION }));
+  const signature = await sign(payload, getSecret(env));
+  return `session.${payload}.${signature}`;
 }
 
 /**
@@ -30,48 +102,48 @@ export function verifyPassword(password, envPassword) {
  */
 export function createSessionCookie(token) {
   const expires = new Date(Date.now() + SESSION_DURATION);
-  return `admin_session=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Expires=${expires.toUTCString()}`;
+  return `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Expires=${expires.toUTCString()}`;
 }
 
 /**
  * Verify session from request
  */
-export function verifySession(request) {
-  const cookieHeader = request.headers.get('Cookie');
-  if (!cookieHeader) return false;
+export async function verifySession(request, env) {
+  const cookies = parseCookies(request);
+  const token = cookies[SESSION_COOKIE];
+  if (!token) return false;
 
-  // Parse cookies
-  const cookies = Object.fromEntries(
-    cookieHeader.split(';').map((c) => {
-      const [key, val] = c.trim().split('=');
-      return [key, val];
-    })
-  );
+  const parts = token.split('.');
+  if (parts.length !== 3 || parts[0] !== 'session') return false;
 
-  // Check if valid session exists
-  if (!cookies.admin_session) return false;
+  const payload = parts[1];
+  const signature = parts[2];
+  const expected = await sign(payload, getSecret(env));
+  if (!timingSafeEqual(signature, expected)) return false;
 
-  // For now, just check if session exists
-  // In production, you should validate against a store
-  return cookies.admin_session.startsWith('session_');
+  try {
+    const data = JSON.parse(base64UrlDecodeText(payload));
+    return typeof data.exp === 'number' && data.exp > Date.now();
+  } catch {
+    return false;
+  }
 }
 
 /**
  * Clear session cookie
  */
 export function clearSessionCookie() {
-  return 'admin_session=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0';
+  return `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`;
 }
 
 /**
  * Middleware: require authentication
+ * @returns {Promise<Response|null>} 401 response when unauthenticated, null when OK
  */
-export function requireAuth(request) {
-  if (!verifySession(request)) {
-    return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-      status: 401,
-      headers: { 'Content-Type': 'application/json' },
-    });
-  }
-  return null; // Authentication successful
+export async function requireAuth(request, env) {
+  if (await verifySession(request, env)) return null;
+  return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+    status: 401,
+    headers: { 'Content-Type': 'application/json' },
+  });
 }

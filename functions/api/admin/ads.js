@@ -14,7 +14,7 @@ export async function onRequest(context) {
   const { request, env } = context;
 
   // Check authentication
-  const authError = requireAuth(request);
+  const authError = await requireAuth(request, env);
   if (authError) return authError;
 
   // Get KV instance
