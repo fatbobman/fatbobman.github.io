@@ -726,9 +726,9 @@ const utmTerm = "weekly64";
   /**
    * 拉取当前语言/位置可用的合作方池（浏览器与 CDN 会缓存 10 分钟）
    */
-  async function fetchPartnerPool(version) {
+  async function fetchPartnerPool() {
     try {
-      const response = await fetch(`${baseUrl}?mode=pool&lang=${langSuffix}&version=${version}`, {
+      const response = await fetch(`${baseUrl}?mode=pool&lang=${langSuffix}`, {
         headers: { Accept: 'application/json' },
       });
       if (!response.ok) return null;
@@ -750,16 +750,28 @@ const utmTerm = "weekly64";
     return partners[partners.length - 1].id;
   }
 
-  function partnerStickyKey(version) {
-    return PARTNER_STICKY_PREFIX + langSuffix + '-' + version + (isFbDesign ? '-fb' : '');
+  // 一个语言 + 一套设计只存一个选择，卡片位和内联位共用
+  function partnerStickyKey() {
+    return PARTNER_STICKY_PREFIX + langSuffix + (isFbDesign ? '-fb' : '');
+  }
+
+  function canUseLocalStorage() {
+    try {
+      const probe = '__ads_probe__';
+      localStorage.setItem(probe, '1');
+      localStorage.removeItem(probe);
+      return true;
+    } catch (error) {
+      return false;
+    }
   }
 
   /**
    * 读取未过期的选择（同步，不发请求）
    */
-  function readStickyPartner(version) {
+  function readStickyPartner() {
     try {
-      const saved = JSON.parse(localStorage.getItem(partnerStickyKey(version)) || 'null');
+      const saved = JSON.parse(localStorage.getItem(partnerStickyKey()) || 'null');
       if (saved && saved.id && Number(saved.until) > Date.now()) return saved.id;
     } catch (error) {
       console.warn('[AdsLoader SWR] Failed to read partner choice:', error);
@@ -768,29 +780,43 @@ const utmTerm = "weekly64";
   }
 
   /**
-   * 决定本次展示哪个合作方：
+   * 决定本次展示哪个合作方（每种语言只决定一次，两个位置共用）：
    * 1. URL 强制（预览）
    * 2. localStorage 中未过期的选择（默认 6 小时，避免翻页换广告）
-   * 3. 按权重重新抽签并写入 localStorage
+   * 3. 按权重抽签并写入 localStorage
+   * 4. localStorage 不可用时返回 null，交给服务端按 6 小时时间窗决定
    * @returns {Promise<string|null>}
    */
-  async function resolvePartner(version) {
+  async function resolvePartner() {
     if (partnerIdParam) return partnerIdParam;
     if (partnerParam) return partnerParam;
 
-    const sticky = readStickyPartner(version);
+    if (!canUseLocalStorage()) {
+      console.warn('[AdsLoader SWR] localStorage unavailable, delegating partner choice to server');
+      return null;
+    }
+
+    const sticky = readStickyPartner();
     if (sticky) return sticky;
 
-    const pool = await fetchPartnerPool(version);
+    const pool = await fetchPartnerPool();
     if (!pool || pool.partners.length === 0) return null;
+
+    // 只挑两个位置都有素材的合作方，保证同页两处一致
+    const eligible = pool.partners.filter((partner) =>
+      Array.isArray(partner.versions)
+        ? partner.versions.indexOf(1) !== -1 && partner.versions.indexOf(2) !== -1
+        : true
+    );
+    const list = eligible.length > 0 ? eligible : pool.partners;
 
     const rotationHours = Number(pool.settings && pool.settings.rotationHours) || 6;
     const now = Date.now();
-    const id = weightedPickPartner(pool.partners);
+    const id = weightedPickPartner(list);
 
     try {
       localStorage.setItem(
-        partnerStickyKey(version),
+        partnerStickyKey(),
         JSON.stringify({ id, at: now, until: now + rotationHours * 3600 * 1000 })
       );
     } catch (error) {
@@ -798,6 +824,14 @@ const utmTerm = "weekly64";
     }
     console.log('[AdsLoader SWR] Partner selected for ' + rotationHours + 'h:', id);
     return id;
+  }
+
+  // 两个位置并发调用时复用同一个 Promise，避免各抽一次
+  let partnerChoicePromise = null;
+
+  function resolvePartnerOnce() {
+    if (!partnerChoicePromise) partnerChoicePromise = resolvePartner();
+    return partnerChoicePromise;
   }
 
   /**
@@ -910,7 +944,7 @@ const utmTerm = "weekly64";
     }
 
     // Resolve partner first: cache key must include it so two partners never share a cache entry
-    const partner = await resolvePartner(version);
+    const partner = await resolvePartnerOnce();
     const effectiveCacheKey = partner ? `${cacheKey}-${partner}` : cacheKey;
 
     // Step 1: Load from cache if available

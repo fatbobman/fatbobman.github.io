@@ -133,10 +133,11 @@ export function rotationWindowMs(rotationHours) {
  * 无客户端参与时的兜底选择：同一时间窗、同一语言/位置的所有人看到同一条。
  * bucket 只用于打散，不保证每个访客固定。
  */
-export function pickDeterministic(list, { lang, version, rotationHours, now = Date.now() }) {
+export function pickDeterministic(list, { lang, rotationHours, now = Date.now() }) {
   if (!list || list.length === 0) return null;
   const total = list.reduce((sum, partner) => sum + Math.max(1, Number(partner.weight) || 1), 0);
-  let tick = hash32(rotationBucket(now, rotationHours) + '|' + lang + '|' + version) % total;
+  // 不带 version：卡片位与内联位在同一时间窗必须落到同一个合作方
+  let tick = hash32(rotationBucket(now, rotationHours) + '|' + lang) % total;
   for (const partner of list) {
     const weight = Math.max(1, Number(partner.weight) || 1);
     if (tick < weight) return partner;
@@ -170,13 +171,29 @@ export function withPartnerLabel(variant, settings, lang) {
 }
 
 /**
- * 公开池：只给 id 和权重，不泄露分成、联系方式等内部信息。
+ * 某个合作方在指定语言下支持哪些位置版本（1 = 卡片，2 = 内联）。
+ * 客户端据此只挑「两个位置都有素材」的合作方，保证同一页两处一致。
  */
-export function publicPool(data, lang, version, now = Date.now()) {
+export function partnerVersions(partner, lang) {
+  return [1, 2].filter((version) => variantFor(partner, lang, version) !== null);
+}
+
+export function activePartnersForLang(data, lang, now = Date.now()) {
+  if (!data || !Array.isArray(data.partners)) return [];
+  return data.partners.filter(
+    (partner) => isPartnerActive(partner, now) && partnerVersions(partner, lang).length > 0
+  );
+}
+
+/**
+ * 公开池：只给 id、权重和可用版本，不泄露分成、联系方式等内部信息。
+ */
+export function publicPool(data, lang, now = Date.now()) {
   const enabled = !(data && data.settings && data.settings.enabled === false);
-  const partners = (enabled ? activePartners(data, lang, version, now) : []).map((partner) => ({
+  const partners = (enabled ? activePartnersForLang(data, lang, now) : []).map((partner) => ({
     id: partner.id,
     weight: Math.max(1, Number(partner.weight) || 1),
+    versions: partnerVersions(partner, lang),
   }));
   return {
     settings: {

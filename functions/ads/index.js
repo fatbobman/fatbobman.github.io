@@ -103,7 +103,7 @@ export async function onRequest(context) {
     if (mode === 'pool') {
       const rawPartners = await kv.get(PARTNERS_KEY, { type: 'text' });
       const partnersData = parsePartnersData(rawPartners);
-      return poolResponse(headers, partnersData, lang, requestedVersion);
+      return poolResponse(headers, partnersData, lang);
     }
 
     const [rawAds, rawPartners] = await Promise.all([
@@ -223,11 +223,17 @@ export async function onRequest(context) {
         return fallbackResponse(headers, lang);
       }
 
+      // 优先选「卡片 + 内联都有素材」的合作方，避免同一页两处显示不同的人
+      const dualSlot = candidates.filter(
+        (item) => variantFor(item, lang, 1) !== null && variantFor(item, lang, 2) !== null
+      );
+      const pool = dualSlot.length > 0 ? dualSlot : candidates;
+
+      // 显式指定（客户端已选）优先，即使它只提供了单个位置的素材
       let partner = partnerHint ? candidates.find((item) => item.id === partnerHint) || null : null;
       if (!partner) {
-        partner = pickDeterministic(candidates, {
+        partner = pickDeterministic(pool, {
           lang,
-          version: requestedVersion,
           rotationHours: partnersData.settings.rotationHours,
         });
       }
@@ -308,9 +314,9 @@ function partnerResponse({ partner, variant, partnersData, headers, request, lan
 /**
  * 公开的合作方池（客户端按 6 小时粘性选择时使用）
  */
-function poolResponse(headers, partnersData, lang, version) {
+function poolResponse(headers, partnersData, lang) {
   const body = partnersData
-    ? publicPool(partnersData, lang, version)
+    ? publicPool(partnersData, lang)
     : { settings: null, partners: [], generatedAt: new Date().toISOString() };
 
   headers.set('content-type', 'application/json; charset=UTF-8');
