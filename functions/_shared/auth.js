@@ -99,10 +99,13 @@ export async function createSessionToken(env) {
 
 /**
  * Create session cookie
+ * Secure 只在非本地域名时添加，否则 http://localhost 下浏览器会直接丢弃 cookie，
+ * 导致本地调试登录成功却始终处于未登录状态。
  */
-export function createSessionCookie(token) {
+export function createSessionCookie(token, request) {
   const expires = new Date(Date.now() + SESSION_DURATION);
-  return `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Expires=${expires.toUTCString()}`;
+  const secure = isLocalRequest(request) ? '' : '; Secure';
+  return `${SESSION_COOKIE}=${token}; Path=/; HttpOnly${secure}; SameSite=Strict; Expires=${expires.toUTCString()}`;
 }
 
 /**
@@ -132,8 +135,18 @@ export async function verifySession(request, env) {
 /**
  * Clear session cookie
  */
-export function clearSessionCookie() {
-  return `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`;
+export function clearSessionCookie(request) {
+  const secure = isLocalRequest(request) ? '' : '; Secure';
+  return `${SESSION_COOKIE}=; Path=/; HttpOnly${secure}; SameSite=Strict; Max-Age=0`;
+}
+
+function isLocalRequest(request) {
+  try {
+    const hostname = request ? new URL(request.url).hostname : '';
+    return ['localhost', '127.0.0.1', '[::1]', '0.0.0.0'].includes(hostname);
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -144,6 +157,6 @@ export async function requireAuth(request, env) {
   if (await verifySession(request, env)) return null;
   return new Response(JSON.stringify({ error: 'Unauthorized' }), {
     status: 401,
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
   });
 }

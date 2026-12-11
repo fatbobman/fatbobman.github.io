@@ -44,7 +44,8 @@ export async function onRequest(context) {
       status: 200,
       headers: {
         'Content-Type': 'application/json',
-        'Set-Cookie': createSessionCookie(sessionToken),
+        'Cache-Control': 'no-store',
+        'Set-Cookie': createSessionCookie(sessionToken, request),
       },
     });
   } catch (error) {
